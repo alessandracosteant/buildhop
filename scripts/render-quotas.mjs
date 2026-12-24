@@ -38,8 +38,9 @@ const ENGLISH = {
     success: 'passing',
     failure: 'failing',
     version: 'Version',
+    later: 'or later',
   },
-  title: (minutes, builds) => `${minutes} free Mac minutes a month, plus ${builds} builds`,
+  title: (minutes, builds) => [`${minutes} free Mac minutes`, `a month, plus ${builds} builds`],
 };
 
 const ITALIAN = {
@@ -69,8 +70,9 @@ const ITALIAN = {
     success: 'superati',
     failure: 'falliti',
     version: 'Versione',
+    later: 'o successiva',
   },
-  title: (minutes, builds) => `${minutes} minuti di Mac gratis al mese, più ${builds} build`,
+  title: (minutes, builds) => [`${minutes} minuti di Mac`, `gratis al mese, più ${builds} build`],
 };
 
 const FILES = {
@@ -140,7 +142,10 @@ function website(text) {
   return {
     badges: badges(text.badges),
     court: EXAMPLE.map((example, i) => square(example, i, text)).join('\n'),
-    title: `<h2>${text.title(number(minutes, text), number(builds, text))}</h2>`,
+    title: `<h2>${text
+      .title(number(minutes, text), number(builds, text))
+      .map((row) => `<span class="row">${row}</span>`)
+      .join(' ')}</h2>`,
     quotas: lanes(text),
   };
 }
@@ -161,7 +166,7 @@ function badges(text) {
       ` data-checks data-success="${text.success}" data-failure="${text.failure}"`,
     ),
     badge(`${repo}/blob/main/package.json`, text.version, version),
-    badge('https://nodejs.org/en/download', 'Node.js', engines.node.replace(/^>=(\d+\.\d+).*/, '$1+')),
+    badge('https://nodejs.org/en/download', 'Node.js', `${engines.node.match(/\d+\.\d+/)[0]} ${text.later}`),
   ].join('')}</ul>`;
 }
 
@@ -191,7 +196,7 @@ function lanes(text) {
       const amount =
         minutes === null ? `${p.quota.limit} ${text.units.builds}` : `${number(minutes, text)} min`;
       const note = text.notes[p.id] === undefined ? '' : `<small>${text.notes[p.id]}</small>`;
-      return `<tr><th scope="row">${p.name}</th><td><div class="lane">${mark}<span class="amount"><b>${amount}</b>${note}</span></div></td><td class="source"><a href="${p.quota.source}" aria-label="${p.name}: ${text.source}, ${p.quota.verifiedAt}">${p.quota.verifiedAt}</a></td></tr>`;
+      return `<tr class="glass"><th scope="row">${p.name}</th><td><div class="lane">${mark}<span class="amount"><b>${amount}</b>${note}</span></div></td><td class="source"><a href="${p.quota.source}" aria-label="${p.name}: ${text.source}, ${p.quota.verifiedAt}">${p.quota.verifiedAt}</a></td></tr>`;
     })
     .join('\n');
 }

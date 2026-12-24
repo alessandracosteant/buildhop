@@ -25,221 +25,268 @@
     <link rel="alternate" hreflang="en" href="https://alessandracosteant.github.io/buildhop/" />
     <link rel="alternate" hreflang="it" href="https://alessandracosteant.github.io/buildhop/it/" />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="../fonts/big-shoulders-inline.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../style.css" />
     <script type="module" src="../court.js"></script>
   </head>
   <body>
     <a class="skip" href="#start">Vai alle istruzioni</a>
-    <header class="hero">
-      <nav class="top wrap" aria-label="Principale">
-        <a class="brand" href="../"
-          ><svg viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="15" fill="#f3eee2" />
-            <g fill="#0d3d30">
-              <rect x="8" y="25" width="14" height="14" rx="2" />
-              <rect x="25" y="16.5" width="14" height="14" rx="2" />
-              <rect x="42" y="25" width="14" height="14" rx="2" />
-            </g>
-            <rect x="25" y="33.5" width="14" height="14" rx="2" fill="#d9b468" /></svg
-          >buildhop</a
-        >
-        <a href="../" hreflang="en" lang="en">English</a>
-        <a href="https://github.com/alessandracosteant/buildhop">GitHub</a>
-      </nav>
-      <div class="pitch wrap">
+    <div class="field" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <g>
+          <path
+            d="M-3400 1010H-900C-300 1010 60 930 380 720S900 420 1180 560S1640 860 2300 300L4700 -1736"
+            stroke="#7d2f1b"
+            stroke-width="400"
+          />
+          <path
+            d="M-3400 1010H-900C-300 1010 60 930 380 720S900 420 1180 560S1640 860 2300 300L4700 -1736"
+            stroke="#b57a2c"
+            stroke-width="306"
+          />
+          <path
+            d="M-3400 1010H-900C-300 1010 60 930 380 720S900 420 1180 560S1640 860 2300 300L4700 -1736"
+            stroke="#1c6a52"
+            stroke-width="212"
+          />
+          <path
+            d="M-3400 1010H-900C-300 1010 60 930 380 720S900 420 1180 560S1640 860 2300 300L4700 -1736"
+            stroke="#93401f"
+            stroke-width="118"
+          />
+          <path
+            d="M-3400 1010H-900C-300 1010 60 930 380 720S900 420 1180 560S1640 860 2300 300L4700 -1736"
+            stroke="#c9983f"
+            stroke-width="30"
+          />
+          <path
+            class="light"
+            d="M-3400 1010H-900C-300 1010 60 930 380 720S900 420 1180 560S1640 860 2300 300L4700 -1736"
+            stroke-width="400"
+          />
+          <path
+            class="light"
+            d="M-3400 1010H-900C-300 1010 60 930 380 720S900 420 1180 560S1640 860 2300 300L4700 -1736"
+            stroke-width="212"
+          />
+          <path
+            class="light"
+            d="M-3400 1010H-900C-300 1010 60 930 380 720S900 420 1180 560S1640 860 2300 300L4700 -1736"
+            stroke-width="118"
+          />
+        </g>
+      </svg>
+    </div>
+    <nav class="top glass" aria-label="Principale">
+      <a class="brand" href="../"
+        ><svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect class="tile" width="64" height="64" rx="17" />
+          <path class="leap" d="M18 11v42M18 37a13.5 13.5 0 0 1 27 0" />
+          <rect class="build" x="38.5" y="41" width="13" height="12.5" rx="2.5" /></svg
+        >buildhop</a
+      >
+      <a href="../" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/alessandracosteant/buildhop">GitHub</a>
+    </nav>
+    <header class="hero" data-ground="#0d3d30">
+      <div class="wrap">
         <h1>
-          <span class="word" style="--i: 0">Finiti</span> <span class="word" style="--i: 1">i</span>
-          <span class="word" style="--i: 2">minuti</span> <span class="word" style="--i: 3">gratis?</span>
-          <span class="word" style="--i: 4"
-            ><span class="jump" aria-hidden="true"><i>S</i><i>a</i><i>l</i><i>t</i><i>a</i><i>.</i></span
-            ><span class="sr">Salta.</span></span
-          >
+          <span class="row"><span class="bit">Finiti i</span> <span class="bit">minuti gratis?</span></span>
+          <span class="row"><span class="bit jump">Salta.</span></span>
         </h1>
-        <div>
-          <p>
-            buildhop lancia le tue build iOS con i piani gratuiti di nove servizi CI. Quando uno finisce, la
-            build passa al successivo. Non servono un Mac né un piano a pagamento.
-          </p>
-          <div class="actions">
-            <a class="button" href="#start">Inizia</a
-            ><a href="https://github.com/alessandracosteant/buildhop">Codice su GitHub</a>
+      </div>
+
+      <div class="wrap">
+        <div class="pitch glass">
+          <div>
+            <p>
+              buildhop lancia le tue build iOS con i piani gratuiti di nove servizi CI. Quando uno finisce, la
+              build passa al successivo. Non servono un Mac né un piano a pagamento.
+            </p>
+            <div class="actions">
+              <a class="button" href="#start">Inizia</a
+              ><a href="https://github.com/alessandracosteant/buildhop">Codice su GitHub</a>
+            </div>
           </div>
+          <!-- badges:start -->
+
+          <ul class="badges" aria-label="Il progetto su GitHub">
+            <li>
+              <a class="badge" href="https://github.com/alessandracosteant/buildhop"
+                ><span>Stella</span><b data-stars><i aria-hidden="true">★</i></b></a
+              >
+            </li>
+            <li>
+              <a class="badge" href="https://github.com/alessandracosteant"
+                ><span>Segui</span><b>@alessandracosteant</b></a
+              >
+            </li>
+            <li>
+              <a class="badge" href="https://github.com/alessandracosteant/buildhop/blob/main/LICENSE"
+                ><span>Licenza</span><b>MIT</b></a
+              >
+            </li>
+            <li>
+              <a class="badge" href="https://github.com/alessandracosteant/buildhop/actions/workflows/ci.yml"
+                ><span>Test</span
+                ><b data-checks data-success="superati" data-failure="falliti">su GitHub</b></a
+              >
+            </li>
+            <li>
+              <a class="badge" href="https://github.com/alessandracosteant/buildhop/blob/main/package.json"
+                ><span>Versione</span><b>0.1.0</b></a
+              >
+            </li>
+            <li>
+              <a class="badge" href="https://nodejs.org/en/download"
+                ><span>Node.js</span><b>22.12 o successiva</b></a
+              >
+            </li>
+          </ul>
+
+          <!-- badges:end -->
         </div>
-        <!-- badges:start -->
-
-        <ul class="badges" aria-label="Il progetto su GitHub">
-          <li>
-            <a class="badge" href="https://github.com/alessandracosteant/buildhop"
-              ><span>Stella</span><b data-stars><i aria-hidden="true">★</i></b></a
-            >
-          </li>
-          <li>
-            <a class="badge" href="https://github.com/alessandracosteant"
-              ><span>Segui</span><b>@alessandracosteant</b></a
-            >
-          </li>
-          <li>
-            <a class="badge" href="https://github.com/alessandracosteant/buildhop/blob/main/LICENSE"
-              ><span>Licenza</span><b>MIT</b></a
-            >
-          </li>
-          <li>
-            <a class="badge" href="https://github.com/alessandracosteant/buildhop/actions/workflows/ci.yml"
-              ><span>Test</span><b data-checks data-success="superati" data-failure="falliti">su GitHub</b></a
-            >
-          </li>
-          <li>
-            <a class="badge" href="https://github.com/alessandracosteant/buildhop/blob/main/package.json"
-              ><span>Versione</span><b>0.1.0</b></a
-            >
-          </li>
-          <li>
-            <a class="badge" href="https://nodejs.org/en/download"><span>Node.js</span><b>22.12+</b></a>
-          </li>
-        </ul>
-
-        <!-- badges:end -->
       </div>
       <div class="wrap">
-        <ol class="court" aria-label="Nove servizi CI come caselle del gioco della campana">
-          <li class="start" role="presentation"></li>
-          <!-- court:start -->
+        <div class="ground">
+          <ol class="court" aria-label="Nove servizi CI come caselle del gioco della campana">
+            <li class="start" role="presentation"></li>
+            <!-- court:start -->
 
-          <li class="square" style="--col: 2; --row: 2; --share: 0.96">
-            <button type="button" aria-pressed="false" data-id="github" data-share="0.96">
-              <span class="face"
-                ><span class="name">GitHub Actions</span><span class="left">$11.52</span
-                ><span class="number">1</span></span
-              ><span class="level" aria-hidden="true"
-                ><span class="face"
+            <li class="square" style="--col: 2; --row: 2; --share: 0.96">
+              <button type="button" aria-pressed="false" data-id="github" data-share="0.96">
+                <span class="face"
                   ><span class="name">GitHub Actions</span><span class="left">$11.52</span
                   ><span class="number">1</span></span
-                ></span
-              ><span class="stone"></span>
-            </button>
-          </li>
-          <li class="square" style="--col: 3; --row: 3; --share: 0.88">
-            <button type="button" aria-pressed="false" data-id="codemagic" data-share="0.88">
-              <span class="face"
-                ><span class="name">Codemagic</span><span class="left">220 min</span
-                ><span class="number">2</span></span
-              ><span class="level" aria-hidden="true"
-                ><span class="face"
+                ><span class="level" aria-hidden="true"
+                  ><span class="face"
+                    ><span class="name">GitHub Actions</span><span class="left">$11.52</span
+                    ><span class="number">1</span></span
+                  ></span
+                ><span class="stone"></span>
+              </button>
+            </li>
+            <li class="square" style="--col: 3; --row: 3; --share: 0.88">
+              <button type="button" aria-pressed="false" data-id="codemagic" data-share="0.88">
+                <span class="face"
                   ><span class="name">Codemagic</span><span class="left">220 min</span
                   ><span class="number">2</span></span
-                ></span
-              ><span class="stone"></span>
-            </button>
-          </li>
-          <li class="square" style="--col: 4; --row: 4; --share: 0.82">
-            <button type="button" aria-pressed="false" data-id="bitrise" data-share="0.82">
-              <span class="face"
-                ><span class="name">Bitrise</span><span class="left">410 min</span
-                ><span class="number">3</span></span
-              ><span class="level" aria-hidden="true"
-                ><span class="face"
+                ><span class="level" aria-hidden="true"
+                  ><span class="face"
+                    ><span class="name">Codemagic</span><span class="left">220 min</span
+                    ><span class="number">2</span></span
+                  ></span
+                ><span class="stone"></span>
+              </button>
+            </li>
+            <li class="square" style="--col: 4; --row: 4; --share: 0.82">
+              <button type="button" aria-pressed="false" data-id="bitrise" data-share="0.82">
+                <span class="face"
                   ><span class="name">Bitrise</span><span class="left">410 min</span
                   ><span class="number">3</span></span
-                ></span
-              ><span class="stone"></span>
-            </button>
-          </li>
-          <li class="square up" style="--col: 5; --row: 5; --share: 0.73">
-            <button type="button" aria-pressed="false" data-id="eas" data-share="0.73">
-              <span class="face"
-                ><span class="name">Expo EAS</span><span class="left">11 build</span
-                ><span class="number">4</span></span
-              ><span class="level" aria-hidden="true"
-                ><span class="face"
+                ><span class="level" aria-hidden="true"
+                  ><span class="face"
+                    ><span class="name">Bitrise</span><span class="left">410 min</span
+                    ><span class="number">3</span></span
+                  ></span
+                ><span class="stone"></span>
+              </button>
+            </li>
+            <li class="square up" style="--col: 5; --row: 5; --share: 0.73">
+              <button type="button" aria-pressed="false" data-id="eas" data-share="0.73">
+                <span class="face"
                   ><span class="name">Expo EAS</span><span class="left">11 build</span
                   ><span class="number">4</span></span
-                ></span
-              ><span class="stone"></span>
-            </button>
-          </li>
-          <li class="square down" style="--col: 5; --row: 5; --share: 0.65">
-            <button type="button" aria-pressed="false" data-id="azure" data-share="0.65">
-              <span class="face"
-                ><span class="name">Azure Pipelines</span><span class="left">1.170 min</span
-                ><span class="number">5</span></span
-              ><span class="level" aria-hidden="true"
-                ><span class="face"
+                ><span class="level" aria-hidden="true"
+                  ><span class="face"
+                    ><span class="name">Expo EAS</span><span class="left">11 build</span
+                    ><span class="number">4</span></span
+                  ></span
+                ><span class="stone"></span>
+              </button>
+            </li>
+            <li class="square down" style="--col: 5; --row: 5; --share: 0.65">
+              <button type="button" aria-pressed="false" data-id="azure" data-share="0.65">
+                <span class="face"
                   ><span class="name">Azure Pipelines</span><span class="left">1.170 min</span
                   ><span class="number">5</span></span
-                ></span
-              ><span class="stone"></span>
-            </button>
-          </li>
-          <li class="square" style="--col: 6; --row: 6; --share: 0.55">
-            <button type="button" aria-pressed="false" data-id="appcircle" data-share="0.55">
-              <span class="face"
-                ><span class="name">Appcircle</span><span class="left">11 build</span
-                ><span class="number">6</span></span
-              ><span class="level" aria-hidden="true"
-                ><span class="face"
+                ><span class="level" aria-hidden="true"
+                  ><span class="face"
+                    ><span class="name">Azure Pipelines</span><span class="left">1.170 min</span
+                    ><span class="number">5</span></span
+                  ></span
+                ><span class="stone"></span>
+              </button>
+            </li>
+            <li class="square" style="--col: 6; --row: 6; --share: 0.55">
+              <button type="button" aria-pressed="false" data-id="appcircle" data-share="0.55">
+                <span class="face"
                   ><span class="name">Appcircle</span><span class="left">11 build</span
                   ><span class="number">6</span></span
-                ></span
-              ><span class="stone"></span>
-            </button>
-          </li>
-          <li class="square up" style="--col: 7; --row: 7; --share: 0.47">
-            <button type="button" aria-pressed="false" data-id="circleci" data-share="0.47">
-              <span class="face"
-                ><span class="name">CircleCI</span><span class="left">14.100 crediti</span
-                ><span class="number">7</span></span
-              ><span class="level" aria-hidden="true"
-                ><span class="face"
+                ><span class="level" aria-hidden="true"
+                  ><span class="face"
+                    ><span class="name">Appcircle</span><span class="left">11 build</span
+                    ><span class="number">6</span></span
+                  ></span
+                ><span class="stone"></span>
+              </button>
+            </li>
+            <li class="square up" style="--col: 7; --row: 7; --share: 0.47">
+              <button type="button" aria-pressed="false" data-id="circleci" data-share="0.47">
+                <span class="face"
                   ><span class="name">CircleCI</span><span class="left">14.100 crediti</span
                   ><span class="number">7</span></span
-                ></span
-              ><span class="stone"></span>
-            </button>
-          </li>
-          <li class="square down" style="--col: 7; --row: 7; --share: 0.38">
-            <button type="button" aria-pressed="false" data-id="semaphore" data-share="0.38">
-              <span class="face"
-                ><span class="name">Semaphore</span><span class="left">$5.70</span
-                ><span class="number">8</span></span
-              ><span class="level" aria-hidden="true"
-                ><span class="face"
+                ><span class="level" aria-hidden="true"
+                  ><span class="face"
+                    ><span class="name">CircleCI</span><span class="left">14.100 crediti</span
+                    ><span class="number">7</span></span
+                  ></span
+                ><span class="stone"></span>
+              </button>
+            </li>
+            <li class="square down" style="--col: 7; --row: 7; --share: 0.38">
+              <button type="button" aria-pressed="false" data-id="semaphore" data-share="0.38">
+                <span class="face"
                   ><span class="name">Semaphore</span><span class="left">$5.70</span
                   ><span class="number">8</span></span
-                ></span
-              ><span class="stone"></span>
-            </button>
-          </li>
-          <li class="square" style="--col: 8; --row: 8; --share: 0.3">
-            <button type="button" aria-pressed="false" data-id="xcode-cloud" data-share="0.3">
-              <span class="face"
-                ><span class="name">Xcode Cloud</span><span class="left">450 min</span
-                ><span class="number">9</span></span
-              ><span class="level" aria-hidden="true"
-                ><span class="face"
+                ><span class="level" aria-hidden="true"
+                  ><span class="face"
+                    ><span class="name">Semaphore</span><span class="left">$5.70</span
+                    ><span class="number">8</span></span
+                  ></span
+                ><span class="stone"></span>
+              </button>
+            </li>
+            <li class="square" style="--col: 8; --row: 8; --share: 0.3">
+              <button type="button" aria-pressed="false" data-id="xcode-cloud" data-share="0.3">
+                <span class="face"
                   ><span class="name">Xcode Cloud</span><span class="left">450 min</span
                   ><span class="number">9</span></span
-                ></span
-              ><span class="stone"></span>
-            </button>
-          </li>
+                ><span class="level" aria-hidden="true"
+                  ><span class="face"
+                    ><span class="name">Xcode Cloud</span><span class="left">450 min</span
+                    ><span class="number">9</span></span
+                  ></span
+                ><span class="stone"></span>
+              </button>
+            </li>
 
-          <!-- court:end -->
-          <li class="home"><span>Fatto</span></li>
-          <li class="shadow" role="presentation"></li>
-          <li class="hopper" role="presentation">
-            <svg viewBox="0 0 64 64" aria-hidden="true">
-              <rect width="64" height="64" rx="15" fill="#f3eee2" />
-              <g fill="#0d3d30">
-                <rect x="8" y="25" width="14" height="14" rx="2" />
-                <rect x="25" y="16.5" width="14" height="14" rx="2" />
-                <rect x="42" y="25" width="14" height="14" rx="2" />
-              </g>
-              <rect x="25" y="33.5" width="14" height="14" rx="2" fill="#d9b468" />
-            </svg>
-          </li>
-        </ol>
-        <div class="play">
+            <!-- court:end -->
+            <li class="home"><span>Fatto</span></li>
+            <li class="shadow" role="presentation"></li>
+            <li class="ghost" role="presentation"></li>
+            <li class="ghost" role="presentation"></li>
+            <li class="ghost" role="presentation"></li>
+            <li class="hopper" role="presentation">
+              <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+                <rect class="tile" width="64" height="64" rx="17" />
+                <path class="leap" d="M18 11v42M18 37a13.5 13.5 0 0 1 27 0" />
+                <rect class="build" x="38.5" y="41" width="13" height="12.5" rx="2.5" />
+              </svg>
+            </li>
+          </ol>
+        </div>
+        <div class="play glass">
           <div class="log" role="log" lang="en"></div>
           <p class="hint">
             Scegli una casella per esaurire la sua quota e guarda dove va la build. Le cifre sono di esempio.
@@ -252,168 +299,177 @@
       </div>
     </header>
     <main>
-      <section class="track">
+      <section class="track" data-ground="#3a140b">
         <div class="wrap">
           <div class="intro">
             <!-- title:start -->
 
-            <h2>3.059 minuti di Mac gratis al mese, più 35 build</h2>
+            <h2>
+              <span class="row">3.059 minuti di Mac</span>
+              <span class="row">gratis al mese, più 35 build</span>
+            </h2>
 
             <!-- title:end -->
-            <p>
+            <p class="glass">
               È quanto regalano otto servizi, se li usi tutti. Xcode Cloud aggiunge 1.500 minuti a chi è
               iscritto all'Apple Developer Program, che è a pagamento.
             </p>
           </div>
         </div>
-        <table class="lanes">
-          <tbody>
-            <!-- quotas:start -->
+        <div class="wrap">
+          <table class="lanes">
+            <tbody>
+              <!-- quotas:start -->
 
-            <tr>
-              <th scope="row">Azure Pipelines</th>
-              <td>
-                <div class="lane">
-                  <span class="bar" style="--part: 1"></span><span class="amount"><b>1.800 min</b></span>
-                </div>
-              </td>
-              <td class="source">
-                <a
-                  href="https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs"
-                  aria-label="Azure Pipelines: fonte, 2026-12-24"
-                  >2026-12-24</a
-                >
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Xcode Cloud</th>
-              <td>
-                <div class="lane">
-                  <span class="bar" style="--part: 0.8333"></span
-                  ><span class="amount"
-                    ><b>1.500 min</b><small>con l'Apple Developer Program, a pagamento</small></span
+              <tr class="glass">
+                <th scope="row">Azure Pipelines</th>
+                <td>
+                  <div class="lane">
+                    <span class="bar" style="--part: 1"></span><span class="amount"><b>1.800 min</b></span>
+                  </div>
+                </td>
+                <td class="source">
+                  <a
+                    href="https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs"
+                    aria-label="Azure Pipelines: fonte, 2026-12-24"
+                    >2026-12-24</a
                   >
-                </div>
-              </td>
-              <td class="source">
-                <a href="https://developer.apple.com/xcode-cloud/" aria-label="Xcode Cloud: fonte, 2026-12-24"
-                  >2026-12-24</a
-                >
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Bitrise</th>
-              <td>
-                <div class="lane">
-                  <span class="bar" style="--part: 0.2778"></span><span class="amount"><b>500 min</b></span>
-                </div>
-              </td>
-              <td class="source">
-                <a href="https://bitrise.io/pricing" aria-label="Bitrise: fonte, 2026-12-24">2026-12-24</a>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Codemagic</th>
-              <td>
-                <div class="lane">
-                  <span class="bar" style="--part: 0.1389"></span><span class="amount"><b>250 min</b></span>
-                </div>
-              </td>
-              <td class="source">
-                <a href="https://docs.codemagic.io/billing/pricing/" aria-label="Codemagic: fonte, 2026-12-24"
-                  >2026-12-24</a
-                >
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">GitHub Actions</th>
-              <td>
-                <div class="lane">
-                  <span class="bar" style="--part: 0.1072"></span
-                  ><span class="amount"
-                    ><b>193 min</b
-                    ><small>per le repository private, senza limiti per quelle pubbliche</small></span
+                </td>
+              </tr>
+              <tr class="glass">
+                <th scope="row">Xcode Cloud</th>
+                <td>
+                  <div class="lane">
+                    <span class="bar" style="--part: 0.8333"></span
+                    ><span class="amount"
+                      ><b>1.500 min</b><small>con l'Apple Developer Program, a pagamento</small></span
+                    >
+                  </div>
+                </td>
+                <td class="source">
+                  <a
+                    href="https://developer.apple.com/xcode-cloud/"
+                    aria-label="Xcode Cloud: fonte, 2026-12-24"
+                    >2026-12-24</a
                   >
-                </div>
-              </td>
-              <td class="source">
-                <a
-                  href="https://docs.github.com/en/billing/concepts/product-billing/github-actions"
-                  aria-label="GitHub Actions: fonte, 2026-12-24"
-                  >2026-12-24</a
-                >
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Semaphore</th>
-              <td>
-                <div class="lane">
-                  <span class="bar" style="--part: 0.0922"></span><span class="amount"><b>166 min</b></span>
-                </div>
-              </td>
-              <td class="source">
-                <a href="https://semaphore.io/pricing" aria-label="Semaphore: fonte, 2026-12-24"
-                  >2026-12-24</a
-                >
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">CircleCI</th>
-              <td>
-                <div class="lane">
-                  <span class="bar" style="--part: 0.0833"></span><span class="amount"><b>150 min</b></span>
-                </div>
-              </td>
-              <td class="source">
-                <a href="https://circleci.com/pricing/price-list/" aria-label="CircleCI: fonte, 2026-12-24"
-                  >2026-12-24</a
-                >
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Appcircle</th>
-              <td>
-                <div class="lane">
-                  <span class="ticks" style="--count: 20"></span><span class="amount"><b>20 build</b></span>
-                </div>
-              </td>
-              <td class="source">
-                <a href="https://appcircle.io/pricing" aria-label="Appcircle: fonte, 2026-12-24"
-                  >2026-12-24</a
-                >
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Expo EAS Build</th>
-              <td>
-                <div class="lane">
-                  <span class="ticks" style="--count: 15"></span
-                  ><span class="amount"><b>15 build</b><small>per Expo e React Native</small></span>
-                </div>
-              </td>
-              <td class="source">
-                <a href="https://expo.dev/pricing" aria-label="Expo EAS Build: fonte, 2026-12-24"
-                  >2026-12-24</a
-                >
-              </td>
-            </tr>
+                </td>
+              </tr>
+              <tr class="glass">
+                <th scope="row">Bitrise</th>
+                <td>
+                  <div class="lane">
+                    <span class="bar" style="--part: 0.2778"></span><span class="amount"><b>500 min</b></span>
+                  </div>
+                </td>
+                <td class="source">
+                  <a href="https://bitrise.io/pricing" aria-label="Bitrise: fonte, 2026-12-24">2026-12-24</a>
+                </td>
+              </tr>
+              <tr class="glass">
+                <th scope="row">Codemagic</th>
+                <td>
+                  <div class="lane">
+                    <span class="bar" style="--part: 0.1389"></span><span class="amount"><b>250 min</b></span>
+                  </div>
+                </td>
+                <td class="source">
+                  <a
+                    href="https://docs.codemagic.io/billing/pricing/"
+                    aria-label="Codemagic: fonte, 2026-12-24"
+                    >2026-12-24</a
+                  >
+                </td>
+              </tr>
+              <tr class="glass">
+                <th scope="row">GitHub Actions</th>
+                <td>
+                  <div class="lane">
+                    <span class="bar" style="--part: 0.1072"></span
+                    ><span class="amount"
+                      ><b>193 min</b
+                      ><small>per le repository private, senza limiti per quelle pubbliche</small></span
+                    >
+                  </div>
+                </td>
+                <td class="source">
+                  <a
+                    href="https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+                    aria-label="GitHub Actions: fonte, 2026-12-24"
+                    >2026-12-24</a
+                  >
+                </td>
+              </tr>
+              <tr class="glass">
+                <th scope="row">Semaphore</th>
+                <td>
+                  <div class="lane">
+                    <span class="bar" style="--part: 0.0922"></span><span class="amount"><b>166 min</b></span>
+                  </div>
+                </td>
+                <td class="source">
+                  <a href="https://semaphore.io/pricing" aria-label="Semaphore: fonte, 2026-12-24"
+                    >2026-12-24</a
+                  >
+                </td>
+              </tr>
+              <tr class="glass">
+                <th scope="row">CircleCI</th>
+                <td>
+                  <div class="lane">
+                    <span class="bar" style="--part: 0.0833"></span><span class="amount"><b>150 min</b></span>
+                  </div>
+                </td>
+                <td class="source">
+                  <a href="https://circleci.com/pricing/price-list/" aria-label="CircleCI: fonte, 2026-12-24"
+                    >2026-12-24</a
+                  >
+                </td>
+              </tr>
+              <tr class="glass">
+                <th scope="row">Appcircle</th>
+                <td>
+                  <div class="lane">
+                    <span class="ticks" style="--count: 20"></span><span class="amount"><b>20 build</b></span>
+                  </div>
+                </td>
+                <td class="source">
+                  <a href="https://appcircle.io/pricing" aria-label="Appcircle: fonte, 2026-12-24"
+                    >2026-12-24</a
+                  >
+                </td>
+              </tr>
+              <tr class="glass">
+                <th scope="row">Expo EAS Build</th>
+                <td>
+                  <div class="lane">
+                    <span class="ticks" style="--count: 15"></span
+                    ><span class="amount"><b>15 build</b><small>per Expo e React Native</small></span>
+                  </div>
+                </td>
+                <td class="source">
+                  <a href="https://expo.dev/pricing" aria-label="Expo EAS Build: fonte, 2026-12-24"
+                    >2026-12-24</a
+                  >
+                </td>
+              </tr>
 
-            <!-- quotas:end -->
-          </tbody>
-        </table>
+              <!-- quotas:end -->
+            </tbody>
+          </table>
+        </div>
         <div class="wrap foot">
-          <p>
+          <p class="glass">
             GitHub, CircleCI e Semaphore contano in dollari o crediti. Qui sono convertiti al prezzo del Mac
             usato da buildhop. I piani gratuiti cambiano: ogni data porta alla pagina ufficiale e dice quando
             è stata controllata.
           </p>
         </div>
       </section>
-      <section class="rules">
+      <section class="rules" data-ground="#0a2c23">
         <div class="wrap">
           <div>
-            <h2>Le regole del gioco</h2>
-            <div class="sum">
+            <h2><span class="row">Le regole</span></h2>
+            <div class="sum glass">
               <pre><code>-&gt; github
      duration  m = 10 min, s = 4 min
      cost      c = $1.12
@@ -431,7 +487,7 @@
             </div>
           </div>
           <ul>
-            <li>
+            <li class="glass">
               <div>
                 <strong>Prima il piano più pieno.</strong>
                 <p>
@@ -450,7 +506,7 @@
                 <rect class="app to-fullest" x="15" y="14" width="18" height="18" rx="4.5" />
               </svg>
             </li>
-            <li>
+            <li class="glass">
               <div>
                 <strong>Un errore di compilazione non salta.</strong>
                 <p>
@@ -467,7 +523,7 @@
                 <path class="cross" d="M40 10l12 12M52 10l-12 12" />
               </svg>
             </li>
-            <li>
+            <li class="glass">
               <div>
                 <strong>Mai due build insieme.</strong>
                 <p>
@@ -482,7 +538,7 @@
                 <rect class="app waits" x="15" y="45" width="18" height="18" rx="4.5" />
               </svg>
             </li>
-            <li>
+            <li class="glass">
               <div>
                 <strong>Un account per servizio.</strong>
                 <p>
@@ -496,7 +552,7 @@
                 <circle class="spare" cx="108" cy="54" r="9" />
               </svg>
             </li>
-            <li>
+            <li class="glass">
               <div>
                 <strong>Non attiva mai un piano a pagamento.</strong>
                 <p>E ti dice come evitare addebiti su ogni servizio.</p>
@@ -512,11 +568,11 @@
           </ul>
         </div>
       </section>
-      <section class="begin" id="start">
+      <section class="begin" data-ground="#101614" id="start">
         <div class="wrap">
-          <h2>Provalo con la tua app</h2>
+          <h2><span class="row">Provalo con la tua app</span></h2>
           <div class="steps">
-            <div>
+            <div class="glass">
               <div class="step">
                 <p>Installalo. Servono Git e Node.js 22.12 o successivo.</p>
                 <button type="button" data-done="Copiato">Copia</button>
@@ -525,7 +581,7 @@
 cd buildhop
 npm ci &amp;&amp; npm run build &amp;&amp; npm link</code></pre>
             </div>
-            <div>
+            <div class="glass">
               <div class="step">
                 <p>Poi, nella cartella della tua app:</p>
                 <button type="button" data-done="Copiato">Copia</button>
@@ -536,7 +592,7 @@ git push
 buildhop build</code></pre>
             </div>
           </div>
-          <p class="note">
+          <p class="note glass">
             Per un'app su GitHub basta questo, se il comando <code>gh</code> ha già fatto l'accesso. Per
             aggiungere altri servizi segui la
             <a href="https://github.com/alessandracosteant/buildhop/blob/main/docs/providers.md" hreflang="en"
@@ -546,101 +602,110 @@ buildhop build</code></pre>
           </p>
         </div>
       </section>
-      <section class="facts">
+      <section class="facts" data-ground="#0d3d30">
         <div class="wrap columns">
           <div>
-            <h2>Cosa ottieni</h2>
-            <table class="targets">
-              <tbody>
-                <tr>
-                  <th scope="row">simulator</th>
-                  <td>Un'app per il simulatore iOS.</td>
-                </tr>
-                <tr>
-                  <th scope="row">unsigned</th>
-                  <td>Un .ipa da firmare dopo. Non serve un account Apple.</td>
-                </tr>
-                <tr>
-                  <th scope="row">signed</th>
-                  <td>Un .ipa per i tuoi dispositivi. Serve l'Apple Developer Program.</td>
-                </tr>
-                <tr>
-                  <th scope="row">testflight</th>
-                  <td>Il caricamento su TestFlight. Serve l'Apple Developer Program.</td>
-                </tr>
-              </tbody>
-            </table>
+            <h2><span class="row">Cosa ottieni</span></h2>
+            <div class="glass">
+              <table class="targets">
+                <tbody>
+                  <tr>
+                    <th scope="row">simulator</th>
+                    <td>Un'app per il simulatore iOS.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">unsigned</th>
+                    <td>Un .ipa da firmare dopo. Non serve un account Apple.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">signed</th>
+                    <td>Un .ipa per i tuoi dispositivi. Serve l'Apple Developer Program.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">testflight</th>
+                    <td>Il caricamento su TestFlight. Serve l'Apple Developer Program.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
           <div>
-            <h2>Cosa è stato provato davvero</h2>
-            <p>
-              Questa è la versione 0.1. Su GitHub Actions buildhop ha
-              <a href="https://github.com/alessandracosteant/buildhop-sample/actions/runs/51591701138"
-                >compilato una piccola app SwiftUI</a
-              >
-              per il simulatore, poi l'ha scaricata e verificata.
-            </p>
-            <p>
-              Gli altri otto servizi e la firma Apple sono stati provati solo con risposte simulate. Se ne usi
-              uno,
-              <a href="https://github.com/alessandracosteant/buildhop/issues/new?template=provider-report.yml"
-                >racconta com'è andata</a
-              >.
-            </p>
+            <h2><span class="row">Provato davvero</span></h2>
+            <div class="glass">
+              <p>
+                Questa è la versione 0.1. Su GitHub Actions buildhop ha
+                <a href="https://github.com/alessandracosteant/buildhop-sample/actions/runs/51591701138"
+                  >compilato una piccola app SwiftUI</a
+                >
+                per il simulatore, poi l'ha scaricata e verificata.
+              </p>
+              <p>
+                Gli altri otto servizi e la firma Apple sono stati provati solo con risposte simulate. Se ne
+                usi uno,
+                <a
+                  href="https://github.com/alessandracosteant/buildhop/issues/new?template=provider-report.yml"
+                  >racconta com'è andata</a
+                >.
+              </p>
+            </div>
           </div>
         </div>
       </section>
-      <section class="part">
+      <section class="part" data-ground="#3a140b">
         <div class="wrap">
-          <div>
-            <h2>Partecipa</h2>
-            <p>
-              buildhop è gratuito e open source, con licenza MIT. L'aiuto più utile è una build su un servizio
-              non ancora provato.
-            </p>
+          <div class="glass">
+            <div>
+              <h2><span class="row">Partecipa</span></h2>
+              <p>
+                buildhop è gratuito e open source, con licenza MIT. L'aiuto più utile è una build su un
+                servizio non ancora provato.
+              </p>
+            </div>
+            <ul class="join">
+              <li>
+                <a class="button" href="https://github.com/alessandracosteant/buildhop"
+                  ><svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M8 1.2l2.1 4.4 4.8.6-3.5 3.3.9 4.8L8 12l-4.3 2.3.9-4.8L1.1 6.2l4.8-.6z" /></svg
+                  >Metti una stella</a
+                >
+              </li>
+              <li>
+                <a class="button plain" href="https://github.com/alessandracosteant"
+                  ><svg viewBox="0 0 16 16" aria-hidden="true">
+                    <circle cx="8" cy="5" r="3.2" />
+                    <path d="M1.8 15c.4-3.6 2.9-5.4 6.2-5.4s5.8 1.8 6.2 5.4z" /></svg
+                  >Segui @alessandracosteant</a
+                >
+              </li>
+              <li>
+                <a
+                  class="button plain"
+                  href="https://github.com/alessandracosteant/buildhop/blob/main/CONTRIBUTING.md"
+                  >Contribuisci</a
+                >
+              </li>
+              <li>
+                <a
+                  class="button plain"
+                  href="https://github.com/alessandracosteant/buildhop/issues/new?template=provider-report.yml"
+                  >Racconta una prova</a
+                >
+              </li>
+            </ul>
           </div>
-          <ul class="join">
-            <li>
-              <a class="button" href="https://github.com/alessandracosteant/buildhop"
-                ><svg viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M8 1.2l2.1 4.4 4.8.6-3.5 3.3.9 4.8L8 12l-4.3 2.3.9-4.8L1.1 6.2l4.8-.6z" /></svg
-                >Metti una stella</a
-              >
-            </li>
-            <li>
-              <a class="button plain" href="https://github.com/alessandracosteant"
-                ><svg viewBox="0 0 16 16" aria-hidden="true">
-                  <circle cx="8" cy="5" r="3.2" />
-                  <path d="M1.8 15c.4-3.6 2.9-5.4 6.2-5.4s5.8 1.8 6.2 5.4z" /></svg
-                >Segui @alessandracosteant</a
-              >
-            </li>
-            <li>
-              <a
-                class="button plain"
-                href="https://github.com/alessandracosteant/buildhop/blob/main/CONTRIBUTING.md"
-                >Contribuisci</a
-              >
-            </li>
-            <li>
-              <a
-                class="button plain"
-                href="https://github.com/alessandracosteant/buildhop/issues/new?template=provider-report.yml"
-                >Racconta una prova</a
-              >
-            </li>
-          </ul>
         </div>
       </section>
     </main>
     <footer class="bottom">
       <div class="wrap">
-        <p>buildhop è open source con licenza MIT. Non è affiliato ad Apple né ai servizi citati.</p>
-        <a href="https://github.com/alessandracosteant/buildhop/blob/main/docs/providers.md"
-          >Configurare i provider</a
-        >
-        <a href="https://github.com/alessandracosteant/buildhop/blob/main/docs/signing.md">Firma Apple</a>
-        <a href="https://github.com/alessandracosteant/buildhop/blob/main/SECURITY.md">Sicurezza</a>
+        <div class="glass">
+          <p>buildhop è open source con licenza MIT. Non è affiliato ad Apple né ai servizi citati.</p>
+          <a href="https://github.com/alessandracosteant/buildhop/blob/main/docs/providers.md"
+            >Configurare i provider</a
+          >
+          <a href="https://github.com/alessandracosteant/buildhop/blob/main/docs/signing.md">Firma Apple</a>
+          <a href="https://github.com/alessandracosteant/buildhop/blob/main/SECURITY.md">Sicurezza</a>
+        </div>
       </div>
     </footer>
   </body>

@@ -8,11 +8,13 @@ const start = court.querySelector('.start');
 const home = court.querySelector('.home');
 const log = document.querySelector('.log');
 const squares = [...court.querySelectorAll('[data-id]')];
-const letters = [...document.querySelectorAll('.jump i')];
+const ghosts = [...court.querySelectorAll('.ghost')];
+const root = document.documentElement;
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 let run = 0;
 let place = start;
+let flying = false;
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, calm.matches ? Math.min(ms, 60) : ms));
 const isOut = (square) => square.getAttribute('aria-pressed') === 'true';
@@ -23,19 +25,20 @@ function setOut(square, out) {
 
 /** Where the build stands on a square, measured from the corner of the court. */
 function spot(element) {
-  const box = element.getBoundingClientRect();
-  const origin = court.getBoundingClientRect();
+  const box = element.closest('li');
   const upright = getComputedStyle(court).getPropertyValue('--upright') !== '';
   let [x, y] = [0.5, 0.5];
   if (element === home) [x, y] = upright ? [0.4, 0.42] : [0.44, 0.42];
-  else if (element !== start) [x, y] = upright ? [0.8, 0.5] : [0.7, 0.66];
-  return { x: box.left - origin.left + box.width * x, y: box.top - origin.top + box.height * y };
+  else if (element !== start) [x, y] = upright ? [0.8, 0.5] : [0.7, 0.62];
+  return { x: box.offsetLeft + box.offsetWidth * x, y: box.offsetTop + box.offsetHeight * y };
 }
 
-const at = ({ x, y }, wide = 1, high = wide) => `translate(${x}px, ${y}px) scale(${wide}, ${high})`;
+const at = ({ x, y }, wide = 1, high = wide, turn = 0) =>
+  `translate(${x}px, ${y}px) rotate(${turn}deg) scale(${wide}, ${high})`;
 
 function stand() {
   hopper.style.transform = shadow.style.transform = at(spot(place));
+  for (const ghost of ghosts) ghost.style.transform = at(spot(place));
 }
 
 async function hop(target) {
@@ -46,42 +49,55 @@ async function hop(target) {
   stand();
   if (calm.matches) return;
   // The last word of the title hops along.
-  letters.forEach((letter, i) =>
-    letter.animate(
-      { transform: ['none', 'translateY(-0.2em)', 'none'] },
-      { duration: 420, delay: i * 55, easing: 'ease-in-out' },
-    ),
-  );
+  document
+    .querySelectorAll('.jump i')
+    .forEach((letter, i) =>
+      letter.animate(
+        { transform: ['none', 'translateY(-0.22em) scale(0.94, 1.12)', 'scale(1.1, 0.84)', 'none'] },
+        { duration: 560, delay: i * 55, easing: 'ease-in-out' },
+      ),
+    );
   const distance = Math.hypot(to.x - from.x, to.y - from.y);
-  const height = Math.min(190, 50 + distance * 0.22);
-  const frames = Array.from({ length: 21 }, (_, i) => {
-    const t = i / 20;
+  const height = Math.min(210, 60 + distance * 0.24);
+  const spin = to.x + to.y >= from.x + from.y ? 360 : -360;
+  const frames = Array.from({ length: 25 }, (_, i) => {
+    const t = i / 24;
     const lift = 4 * t * (1 - t);
     const ground = { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t };
-    return { ground, lift };
+    return { ground, lift, air: { x: ground.x, y: ground.y - lift * height }, turn: spin * t };
   });
-  const timing = { duration: Math.min(900, 330 + distance * 0.55), easing: 'linear' };
+  const duration = Math.min(950, 360 + distance * 0.55);
   shadow.animate(
     frames.map(({ ground, lift }) => ({ transform: at(ground, 1 - lift * 0.35), opacity: 1 - lift * 0.55 })),
-    timing,
+    { duration },
+  );
+  ghosts.forEach((ghost, i) =>
+    ghost.animate(
+      frames.map(({ air, lift, turn }) => ({
+        transform: at(air, 0.92 - i * 0.14, undefined, turn),
+        opacity: lift * (0.6 - i * 0.16),
+      })),
+      { duration, delay: 45 * (i + 1) },
+    ),
   );
   const flight = hopper.animate(
-    frames.map(({ ground, lift }) => ({
-      transform: at({ x: ground.x, y: ground.y - lift * height }, 1 + lift * 0.2),
-    })),
-    timing,
+    frames.map(({ air, lift, turn }) => ({ transform: at(air, 1 + lift * 0.25, undefined, turn) })),
+    { duration },
   );
+  flying = true;
+  wake();
   await flight.finished.catch(() => undefined);
+  flying = false;
   if (place !== target) return;
   target.classList.add('here');
   hopper.animate(
-    { transform: [at(to, 1.22, 0.72), at(to, 0.94, 1.1), at(to)] },
-    { duration: 260, easing: 'ease-out' },
+    { transform: [at(to, 1.3, 0.66), at(to, 0.92, 1.14), at(to, 1.06, 0.95), at(to)] },
+    { duration: 420, easing: 'ease-out' },
   );
   if (target === home)
     home.animate(
-      { transform: ['scale(0.1)', 'scale(1)'], opacity: [1, 0.28] },
-      { duration: 900, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', pseudoElement: '::before' },
+      { transform: ['scale(0.05)', 'scale(1)'], opacity: [1, 0.3] },
+      { duration: 1000, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', pseudoElement: '::before' },
     );
 }
 
@@ -90,7 +106,7 @@ function say(text, bad = false) {
   line.textContent = text;
   if (bad) line.className = 'bad';
   log.append(line);
-  while (log.children.length > 4) log.firstElementChild.remove();
+  while (log.children.length > 3) log.firstElementChild.remove();
 }
 
 /** Plays one build. `surprise` is a square whose quota ends while the build is there. */
@@ -137,21 +153,19 @@ async function play(surprise) {
 
 // --- the page plays alone until somebody joins ---
 
+const IDLE = 12_000;
 const pause = document.querySelector('.pause');
 const pauseLabel = pause.textContent;
+let moving = !calm.matches;
 let alone = false;
 let inView = true;
-
-function setAlone(on) {
-  alone = on;
-  pause.textContent = on ? pauseLabel : pause.dataset.play;
-  // Nobody asked for these builds, so a screen reader does not announce them.
-  log.setAttribute('aria-live', on ? 'off' : 'polite');
-}
+let idle;
 
 /** Uses up one service after the other, then a new month begins. */
 async function playAlone() {
-  setAlone(true);
+  alone = true;
+  // Nobody asked for these builds, so a screen reader does not announce them.
+  log.setAttribute('aria-live', 'off');
   let turn = run;
   while (alone && turn === run) {
     if (inView && !document.hidden) {
@@ -160,32 +174,179 @@ async function playAlone() {
       turn = run;
       await build;
     }
-    await wait(1500);
+    await wait(1300);
   }
 }
 
-pause.addEventListener('click', () => {
-  if (!alone) return void playAlone();
+/** Somebody plays: the page waits, and goes on when it is left alone. */
+function join() {
+  alone = false;
+  log.setAttribute('aria-live', 'polite');
+  clearTimeout(idle);
+  if (moving) idle = setTimeout(() => void playAlone(), IDLE);
+}
+
+function setMoving(on) {
+  moving = on;
+  root.classList.toggle('paused', !on);
+  pause.textContent = on ? pauseLabel : pause.dataset.play;
+  clearTimeout(idle);
+  if (on) return void playAlone();
   run++;
-  setAlone(false);
-});
+  join();
+}
+
+pause.addEventListener('click', () => setMoving(!moving));
 
 for (const square of squares)
   square.addEventListener('click', () => {
     const waiting = !alone && place === square && !isOut(square);
-    setAlone(false);
+    join();
     setOut(square, !isOut(square));
     // A build that is standing here notices by itself.
     if (!waiting) void play();
   });
 
 document.querySelector('.clear').addEventListener('click', () => {
-  setAlone(false);
+  join();
   for (const square of squares) setOut(square, false);
   void play();
 });
 
 new IntersectionObserver(([entry]) => (inView = entry.isIntersecting)).observe(court);
+
+// --- letters that stretch, glass that reflects ---
+
+const NARROW = 62;
+const WIDE = 150;
+const panes = [...document.querySelectorAll('.glass, .square button')];
+const field = document.querySelector('.field');
+const pointer = { x: 0, y: 0, moved: false };
+const seenScroll = { now: 0 };
+let titles = [];
+let awake = false;
+
+/** Splits a title into letters, and leaves the whole words to screen readers. */
+function split(title) {
+  const whole = document.createElement('span');
+  whole.className = 'sr';
+  whole.textContent = title.textContent.replace(/\s+/g, ' ').trim();
+  for (const row of title.querySelectorAll('.row')) row.setAttribute('aria-hidden', 'true');
+  const texts = document.createTreeWalker(title, 4);
+  const nodes = [];
+  while (texts.nextNode()) if (texts.currentNode.data.trim() !== '') nodes.push(texts.currentNode);
+  for (const node of nodes)
+    node.replaceWith(
+      ...[...node.data.trim()].map((sign) => {
+        if (sign === ' ') return ' ';
+        const letter = document.createElement('i');
+        letter.textContent = sign;
+        return letter;
+      }),
+    );
+  title.append(whole);
+  return title;
+}
+
+/** Remembers where the letters are while they are narrow. */
+function measure() {
+  titles = [...document.querySelectorAll('h1, h2')].flatMap((title) => {
+    const letters = [...title.querySelectorAll('.row i')];
+    for (const letter of letters) letter.style.fontStretch = `${NARROW}%`;
+    // A title that may wrap would jump from one line to two.
+    if (title.tagName === 'H2' && window.innerWidth <= 900) return [];
+    const box = title.getBoundingClientRect();
+    const boxes = letters.map((letter) => letter.getBoundingClientRect());
+    const width = Math.max(...boxes.map((b) => b.right)) - box.left;
+    const spots = boxes.map((b) => ({ x: (b.left + b.width / 2 - box.left) / width, y: b.top - box.top }));
+    return [
+      {
+        title,
+        letters,
+        spots,
+        width,
+        left: box.left,
+        top: box.top + window.scrollY,
+        height: box.height,
+        focus: -0.4,
+      },
+    ];
+  });
+}
+
+/** Where the weight is on a title, from 0 at its left end to 1 at its right end. */
+function target(item) {
+  const top = item.top - window.scrollY;
+  if (top > window.innerHeight || top + item.height < 0) return undefined;
+  const over = pointer.moved && pointer.y > top && pointer.y < top + item.height;
+  if (over) return (pointer.x - item.left) / (item.width * 1.2);
+  if (item.title.tagName === 'H1') {
+    const box = hopper.getBoundingClientRect();
+    return (box.left + box.width / 2 - item.left) / court.offsetWidth;
+  }
+  // The weight crosses the other titles while they cross the screen.
+  return 1.25 - ((top / window.innerHeight - 0.12) / 0.8) * 1.5;
+}
+
+function stretch(item) {
+  const goal = target(item);
+  if (goal === undefined) return false;
+  const step = (goal - item.focus) * 0.16;
+  item.focus += step;
+  item.letters.forEach((letter, i) => {
+    const near = Math.exp(-(((item.spots[i].x - item.focus) / 0.17) ** 2));
+    letter.style.fontStretch = `${(NARROW + (WIDE - NARROW) * near).toFixed(1)}%`;
+  });
+  return Math.abs(step) > 0.0005;
+}
+
+function reflect() {
+  const boxes = panes.map((pane) => pane.getBoundingClientRect());
+  panes.forEach((pane, i) => {
+    if (boxes[i].bottom < 0 || boxes[i].top > window.innerHeight) return;
+    pane.style.setProperty('--mx', `${pointer.x - boxes[i].left}px`);
+    pane.style.setProperty('--my', `${pointer.y - boxes[i].top}px`);
+  });
+  court.style.setProperty('--ry', `${((pointer.x / window.innerWidth - 0.5) * 7).toFixed(2)}deg`);
+  court.style.setProperty('--rx', `${((0.5 - pointer.y / window.innerHeight) * 7).toFixed(2)}deg`);
+}
+
+function frame() {
+  const goal = window.scrollY / Math.max(1, root.scrollHeight - window.innerHeight);
+  const step = (goal - seenScroll.now) * 0.12;
+  seenScroll.now += step;
+  field.style.setProperty('--scroll', seenScroll.now.toFixed(4));
+  if (pointer.moved) reflect();
+  const busy = titles.map(stretch).includes(true);
+  awake = busy || flying || Math.abs(step) > 0.0002;
+  if (awake) requestAnimationFrame(frame);
+}
+
+/** The frames stop when nothing changes any more. */
+function wake() {
+  if (awake || calm.matches) return;
+  awake = true;
+  requestAnimationFrame(frame);
+}
+
+if (!calm.matches) {
+  for (const title of document.querySelectorAll('h1, h2')) split(title);
+  window.addEventListener('scroll', wake, { passive: true });
+  window.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch') return;
+    Object.assign(pointer, { x: event.clientX, y: event.clientY, moved: true });
+    wake();
+  });
+}
+
+const grounds = new IntersectionObserver(
+  (entries) => {
+    for (const { target: part, isIntersecting } of entries)
+      if (isIntersecting) root.style.setProperty('--ground', part.dataset.ground);
+  },
+  { rootMargin: '-50% 0px -50% 0px' },
+);
+for (const part of document.querySelectorAll('[data-ground]')) grounds.observe(part);
 
 // --- the rest of the page moves when it comes into view ---
 
@@ -197,12 +358,12 @@ function race(lane) {
   const [digits] = text.match(/[\d.,]+/);
   const total = Number(digits.replace(/\D/g, ''));
   const width = mark.getBoundingClientRect().width;
-  const duration = 350 + width * 2.4;
+  const duration = 400 + width * 2.6;
   mark.animate({ width: ['0px', `${width}px`] }, { duration });
   const began = performance.now();
   const tick = (now) => {
     const part = Math.min(1, Math.max(0, now - began) / duration);
-    const value = Math.round(total * part).toLocaleString(document.documentElement.lang, {
+    const value = Math.round(total * part).toLocaleString(root.lang, {
       useGrouping: true,
     });
     amount.textContent = part === 1 ? text : text.replace(digits, value);
@@ -212,7 +373,6 @@ function race(lane) {
 }
 
 if (!calm.matches) {
-  document.documentElement.classList.add('moves');
   const seen = new IntersectionObserver(
     (entries) => {
       for (const { target, isIntersecting } of entries) {
@@ -224,7 +384,7 @@ if (!calm.matches) {
     },
     { rootMargin: '0px 0px -18% 0px' },
   );
-  for (const part of document.querySelectorAll('h2, .lanes, .rules li')) seen.observe(part);
+  for (const part of document.querySelectorAll('.lanes, .rules li')) seen.observe(part);
   for (const rule of document.querySelectorAll('.rules li'))
     rule.addEventListener('pointerenter', () => {
       rule.classList.remove('in');
@@ -254,7 +414,7 @@ async function readBadges() {
     ask('/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=1'),
   ]);
   const count = repo.value?.stargazers_count ?? 0;
-  if (count > 0) stars.append(` ${count.toLocaleString(document.documentElement.lang)}`);
+  if (count > 0) stars.append(` ${count.toLocaleString(root.lang)}`);
   const conclusion = runs.value?.workflow_runs?.[0]?.conclusion;
   if (conclusion !== 'success' && conclusion !== 'failure') return;
   checks.dataset.now = conclusion;
@@ -275,8 +435,19 @@ new ResizeObserver(stand).observe(court);
 await document.fonts.ready;
 stand();
 court.classList.add('ready');
-if (calm.matches) {
-  setAlone(false);
+if (!calm.matches) {
+  measure();
+  let width = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (width === window.innerWidth) return;
+    width = window.innerWidth;
+    measure();
+    wake();
+  });
+  setMoving(true);
+} else {
+  pause.textContent = pause.dataset.play;
   void play(squares[0]);
-} else void playAlone();
+}
+wake();
 void readBadges();

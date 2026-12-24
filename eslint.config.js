@@ -29,6 +29,7 @@ export default tseslint.config(
     files: ['site/**/*.js'],
     languageOptions: {
       globals: {
+        clearTimeout: 'readonly',
         document: 'readonly',
         getComputedStyle: 'readonly',
         navigator: 'readonly',
