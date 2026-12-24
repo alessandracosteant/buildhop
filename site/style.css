@@ -1,31 +1,34 @@
+/* Apple devices use their own San Francisco. Its licence does not allow serving it, so the others
+   get Inter, its closest open relative. */
 @font-face {
-  font-family: 'National Park';
-  src: url('fonts/national-park.woff2') format('woff2');
-  font-weight: 200 800;
+  font-family: 'Inter';
+  src: url('fonts/inter.woff2') format('woff2');
+  font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Red Hat Mono';
-  src: url('fonts/red-hat-mono.woff2') format('woff2');
-  font-weight: 300 700;
+  font-family: 'Geist Mono';
+  src: url('fonts/geist-mono.woff2') format('woff2');
+  font-weight: 100 900;
   font-display: swap;
 }
 
 :root {
-  --court: #00694e;
-  --court-shade: #005c44;
-  --court-ink: #00382a;
-  --line: #f4f6ef;
-  --paint: #ffc72c;
-  --track: #b03a26;
-  --track-shade: #9d3220;
-  --tarmac: #22272a;
-  --ground: #e4e9df;
-  --stroke: 5px;
+  --court: #0d3d30;
+  --court-line: #24584a;
+  --court-ink: #09291f;
+  --line: #f3eee2;
+  --paint: #d9b468;
+  --brass: linear-gradient(#e3c382, #cda455);
+  --track: #873823;
+  --tarmac: #111815;
+  --ground: #f0ebdf;
+  --stroke: 2px;
   --edge: clamp(20px, 5vw, 80px);
   --wide: 1360px;
   --labels: 2.95rem;
-  --mono: 'Red Hat Mono', ui-monospace, monospace;
+  --sans: -apple-system, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'SF Mono', 'Geist Mono', ui-monospace, monospace;
 }
 
 * {
@@ -40,17 +43,16 @@ html {
 }
 
 body {
-  font:
-    400 1.125rem/1.55 'National Park',
-    'Trebuchet MS',
-    sans-serif;
+  font: 400 1.0625rem/1.6 var(--sans);
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
   color: var(--court-ink);
   overflow-x: clip;
 }
 
 a {
   color: inherit;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 a:hover {
@@ -64,13 +66,14 @@ a:hover {
 
 h1,
 h2 {
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.036em;
   text-wrap: balance;
+  font-size: clamp(2.1rem, 4.4vw, 3.9rem);
 }
 h1 {
-  font-size: clamp(2.9rem, min(7.4vw, 11.4vh), 6.6rem);
+  font-size: clamp(2.7rem, min(6.9vw, 10.8vh), 6.1rem);
 }
 h2 {
   font-size: clamp(2.3rem, 5vw, 4.4rem);
@@ -109,12 +112,12 @@ pre {
   overflow: clip;
 }
 
-/* Lines of another game, faded under the new paint. */
+/* Fine lines of another game, under the court. */
 .hero::before,
 .hero::after {
   content: '';
   position: absolute;
-  border: 14px solid var(--court-shade);
+  border: 1px solid var(--court-line);
   border-radius: 50%;
 }
 .hero::before {
@@ -139,7 +142,8 @@ pre {
   align-items: center;
   gap: 1.75rem;
   padding-block: 1.4rem;
-  font-weight: 600;
+  font-weight: 500;
+  font-size: 1rem;
 }
 .top a {
   text-decoration: none;
@@ -153,9 +157,9 @@ pre {
   align-items: center;
   gap: 0.6rem;
   margin-right: auto;
-  font-size: 1.45rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 .brand svg {
   width: 2.1rem;
@@ -170,8 +174,8 @@ pre {
   padding-block: clamp(1rem, 3vh, 3.5rem) clamp(1.5rem, 3.6vh, 3rem);
 }
 .pitch p {
-  font-size: 1.2rem;
-  line-height: 1.45;
+  font-size: 1.19rem;
+  line-height: 1.5;
 }
 
 .actions {
@@ -180,18 +184,18 @@ pre {
   align-items: center;
   gap: 0.9rem 1.5rem;
   margin-top: 1.1rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 .button {
-  padding: 0.62em 1.15em 0.58em;
+  padding: 0.72em 1.35em;
   color: var(--court-ink);
-  background: var(--paint);
-  border-radius: 6px;
+  background: var(--brass);
+  border-radius: 3px;
   text-decoration: none;
-  transition: background-color 0.15s;
+  transition: filter 0.2s;
 }
 .button:hover {
-  background: var(--line);
+  filter: brightness(1.08);
 }
 
 .court {
@@ -245,26 +249,27 @@ pre {
 .left,
 .number {
   position: absolute;
-  left: clamp(0.4rem, 0.72vw, 0.65rem);
-  line-height: 1.15;
+  left: clamp(0.5rem, 0.8vw, 0.75rem);
+  line-height: 1.2;
 }
 .name {
-  top: 0.55rem;
-  font-size: clamp(0.8rem, 1.08vw, 1rem);
-  font-weight: 700;
+  top: 0.6rem;
+  font-size: clamp(0.78rem, 1.02vw, 0.95rem);
+  font-weight: 600;
 }
 .left {
-  top: calc(0.55rem + 1.3em);
-  font-size: clamp(0.72rem, 0.95vw, 0.9rem);
-  font-weight: 500;
+  top: calc(0.6rem + 1.35em);
+  font-size: clamp(0.72rem, 0.92vw, 0.86rem);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
 }
 .number {
-  bottom: 0.02em;
-  left: 0.12em;
-  font-size: calc(var(--unit) * 0.56);
-  font-weight: 800;
+  bottom: 0.1em;
+  left: 0.11em;
+  font-size: calc(var(--unit) * 0.54);
+  font-weight: 300;
   line-height: 0.9;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.05em;
 }
 .level {
   position: absolute;
@@ -273,11 +278,11 @@ pre {
   height: calc((100% - var(--labels)) * var(--share));
   overflow: clip;
   color: var(--court-ink);
-  background: var(--paint);
+  background: var(--brass);
   transition: height 0.55s cubic-bezier(0.3, 0, 0.2, 1);
 }
 .square button:hover .level {
-  background: #ffd45c;
+  filter: brightness(1.07);
 }
 [aria-pressed='true'] .level {
   height: 0;
@@ -285,15 +290,15 @@ pre {
 
 .stone {
   position: absolute;
-  right: 9%;
-  bottom: 9%;
-  width: 40%;
-  fill: #aeb6b4;
+  right: 10%;
+  bottom: 11%;
+  width: 36%;
+  aspect-ratio: 1.28;
+  background: radial-gradient(circle at 34% 24%, #fffdf8, #e6e1d6 20%, #b7b2a6 52%, #7d796f 86%, #6b675e);
+  border-radius: 56% 44% 42% 58% / 62% 60% 40% 38%;
+  box-shadow: 0 10px 16px rgb(0 0 0 / 38%);
   opacity: 0;
   transform: translate(30%, -130%) rotate(-50deg) scale(1.5);
-}
-.stone .shade {
-  fill: #868f8d;
 }
 [aria-pressed='true'] .stone {
   opacity: 1;
@@ -311,7 +316,7 @@ pre {
   /* Outline of the spot where a build waits. */
   width: calc(var(--unit) * 0.42);
   height: calc(var(--unit) * 0.42);
-  border: var(--stroke) solid var(--court-shade);
+  border: 1px solid var(--court-line);
   border-radius: 24%;
 }
 .home {
@@ -321,8 +326,8 @@ pre {
   place-items: end center;
   margin-bottom: calc(var(--stroke) * -1);
   padding: 0 0.6rem 24% 0;
-  font-weight: 800;
-  font-size: clamp(0.95rem, 1.5vw, 1.3rem);
+  font-weight: 500;
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
   border: var(--stroke) solid var(--line);
   border-radius: 0 999px 999px 0;
 }
@@ -332,18 +337,18 @@ pre {
   visibility: hidden;
   position: absolute;
   z-index: 3;
-  top: calc(var(--unit) * -0.21);
-  left: calc(var(--unit) * -0.21);
-  width: calc(var(--unit) * 0.42);
-  height: calc(var(--unit) * 0.42);
+  top: calc(var(--unit) * -0.2);
+  left: calc(var(--unit) * -0.2);
+  width: calc(var(--unit) * 0.4);
+  height: calc(var(--unit) * 0.4);
   pointer-events: none;
 }
 .shadow {
   z-index: 2;
-  background: rgb(0 40 30 / 45%);
+  background: rgb(0 0 0 / 55%);
   border-radius: 26%;
+  filter: blur(9px);
 }
-
 .ready .hopper,
 .ready .shadow {
   visibility: visible;
@@ -360,28 +365,29 @@ pre {
   padding-block: 1.5rem 2.75rem;
 }
 .log {
-  height: 6.2em;
+  height: 6.9em;
   overflow: hidden;
   font-family: var(--mono);
-  font-size: 1rem;
-  line-height: 1.55;
+  font-size: 0.92rem;
+  line-height: 1.7;
   white-space: pre-wrap;
 }
 .log .bad {
-  color: #ffdb70;
-  font-weight: 600;
+  color: var(--paint);
+  font-weight: 500;
 }
 .hint {
   max-width: 22rem;
   text-align: right;
+  font-size: 1rem;
 }
 .hint button {
   padding: 0;
   font: inherit;
-  font-weight: 700;
+  font-weight: 500;
   color: inherit;
   text-decoration: underline;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   background: none;
   border: 0;
@@ -404,7 +410,7 @@ pre {
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 1.5rem clamp(2rem, 6vw, 6rem);
   align-items: end;
-  padding-block: clamp(3.5rem, 9vh, 6.5rem) clamp(2rem, 5vh, 3.5rem);
+  padding-block: clamp(4.5rem, 12vh, 8.5rem) clamp(2rem, 5vh, 3.5rem);
 }
 .lanes {
   /* The lanes cross the whole page, while their text stays in the column. */
@@ -413,12 +419,12 @@ pre {
   border-collapse: collapse;
 }
 .lanes tr {
-  border-top: 3px solid var(--line);
+  border-top: 1px solid rgb(243 238 226 / 38%);
 }
 .lanes th,
 .lanes td {
   padding: 0;
-  height: 3.6rem;
+  height: 4.1rem;
   vertical-align: middle;
 }
 .lanes th {
@@ -426,11 +432,13 @@ pre {
 }
 .lanes .source {
   padding-right: var(--side);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
 }
 .lanes th {
   width: calc(var(--side) + 13.5rem);
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.15rem;
+  font-weight: 500;
   text-align: left;
   white-space: nowrap;
 }
@@ -442,14 +450,14 @@ pre {
 .bar {
   flex: none;
   width: calc((100% - 15rem) * var(--part));
-  height: 20px;
+  height: 8px;
   background: var(--line);
   border-radius: 0 4px 4px 0;
 }
 .ticks {
   flex: none;
   width: calc(var(--count) * 16px - 4px);
-  height: 20px;
+  height: 8px;
   background: repeating-linear-gradient(90deg, var(--line) 0 12px, transparent 12px 16px);
 }
 .amount {
@@ -457,22 +465,23 @@ pre {
 }
 .amount b {
   white-space: nowrap;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-variant-numeric: tabular-nums;
+  font-weight: 600;
 }
 .amount small {
   display: block;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 .lanes .source {
   width: calc(var(--side) + 6.5rem);
   text-align: right;
 }
 .lanes {
-  border-bottom: 3px solid var(--line);
+  border-bottom: 1px solid rgb(243 238 226 / 38%);
 }
 .foot {
-  padding-block: 1.75rem clamp(3rem, 8vh, 5.5rem);
+  padding-block: 1.75rem clamp(4rem, 10vh, 7rem);
 }
 .foot p {
   max-width: 66ch;
@@ -488,11 +497,12 @@ pre {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
   gap: 2.5rem clamp(2rem, 6vw, 6rem);
-  padding-block: clamp(3.5rem, 10vh, 7rem);
+  padding-block: clamp(4.5rem, 13vh, 9rem);
 }
 .rules h2,
 .facts h2 {
   color: var(--court);
+  font-size: clamp(1.8rem, 3.1vw, 2.7rem);
 }
 .sum {
   margin-top: 1.75rem;
@@ -512,19 +522,19 @@ pre {
   list-style: none;
 }
 .rules li {
-  padding-block: 1.35rem;
-  border-top: var(--stroke) solid var(--court);
+  padding-block: 1.7rem;
+  border-top: 1px solid var(--court);
 }
 .rules li:last-child {
-  border-bottom: var(--stroke) solid var(--court);
+  border-bottom: 1px solid var(--court);
 }
 .rules strong {
   display: block;
-  margin-bottom: 0.25rem;
-  font-size: 1.6rem;
-  font-weight: 800;
+  margin-bottom: 0.4rem;
+  font-size: 1.45rem;
+  font-weight: 600;
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
 }
 .rules p {
   max-width: 60ch;
@@ -536,7 +546,7 @@ pre {
   border-block: var(--stroke) solid var(--line);
 }
 .begin .wrap {
-  padding-block: clamp(3.5rem, 10vh, 7rem);
+  padding-block: clamp(4.5rem, 13vh, 9rem);
 }
 .steps {
   display: grid;
@@ -550,30 +560,29 @@ pre {
   align-items: end;
   justify-content: space-between;
   margin-bottom: 0.9rem;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
 }
 .step button {
   flex: none;
   min-width: 5.2rem;
   padding: 0.35em 0.9em 0.3em;
-  font:
-    700 1rem/1.3 'National Park',
-    sans-serif;
-  color: var(--tarmac);
-  background: var(--line);
-  border: 0;
-  border-radius: 4px;
+  font: 500 0.95rem/1.3 var(--sans);
+  color: var(--line);
+  background: transparent;
+  border: 1px solid #55605a;
+  border-radius: 3px;
   cursor: pointer;
 }
 .step button:hover {
-  background: var(--paint);
+  border-color: var(--paint);
 }
 .steps pre {
   padding: 1.35rem 1.4rem;
   overflow-x: auto;
   line-height: 1.8;
-  background: #171b1d;
-  border-radius: 6px;
+  background: #0a0f0d;
+  border: 1px solid #26302b;
+  border-radius: 4px;
 }
 .begin .note {
   max-width: 62ch;
@@ -583,7 +592,7 @@ pre {
 .facts .columns {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  padding-bottom: clamp(3.5rem, 10vh, 7rem);
+  padding-bottom: clamp(4.5rem, 13vh, 9rem);
 }
 .facts h2 {
   margin-bottom: 1.5rem;
@@ -597,10 +606,10 @@ pre {
   border-collapse: collapse;
 }
 .targets tr {
-  border-top: 3px solid var(--court);
+  border-top: 1px solid var(--court);
 }
 .targets tr:last-child {
-  border-bottom: 3px solid var(--court);
+  border-bottom: 1px solid var(--court);
 }
 .targets th,
 .targets td {
@@ -609,7 +618,7 @@ pre {
   vertical-align: top;
 }
 .targets th {
-  font: 600 1.05rem/1.6 var(--mono);
+  font: 500 0.98rem/1.7 var(--mono);
 }
 
 .bottom {
@@ -706,12 +715,6 @@ pre {
 }
 
 @media (max-width: 700px) {
-  :root {
-    --stroke: 4px;
-  }
-  body {
-    font-size: 1.0625rem;
-  }
   .top {
     gap: 1.1rem;
   }

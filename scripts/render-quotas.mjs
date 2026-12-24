@@ -127,7 +127,7 @@ function square([id, share], index, text) {
       ? `$${left.toFixed(2)}`
       : `${number(Math.round(left), text)} ${quota.unit === 'minutes' ? 'min' : text.units[quota.unit]}`;
   const face = `<span class="name">${name.replace(/ Build$/, '')}</span><span class="left">${amount}</span><span class="number">${index + 1}</span>`;
-  return `<li class="square ${half}" style="--col:${place};--row:${place};--share:${share}"><button type="button" aria-pressed="false" data-id="${id}" data-share="${share}"><span class="face">${face}</span><span class="level" aria-hidden="true"><span class="face">${face}</span></span><svg class="stone" viewBox="0 0 60 48" aria-hidden="true"><path d="M7 27 15 9 34 3l17 9 6 17-11 14-24 3L9 40Z"/><path class="shade" d="m9 40-2-13 14 7 16-3 20-2-11 14-24 3Z"/></svg></button></li>`;
+  return `<li class="square ${half}" style="--col:${place};--row:${place};--share:${share}"><button type="button" aria-pressed="false" data-id="${id}" data-share="${share}"><span class="face">${face}</span><span class="level" aria-hidden="true"><span class="face">${face}</span></span><span class="stone"></span></button></li>`;
 }
 
 function lanes(text) {
