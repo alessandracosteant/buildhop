@@ -1,4 +1,5 @@
-// Writes the quota tables of the READMEs and of the website from providers.json.
+// Writes the quota tables of the READMEs and of the website from providers.json,
+// and the project badges of the website from package.json.
 // With --check it changes nothing and fails when a file is out of date.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -6,6 +7,9 @@ import { format, resolveConfig } from 'prettier';
 
 const root = new URL('../', import.meta.url);
 const { providers, excluded } = JSON.parse(readFileSync(new URL('providers.json', root), 'utf8'));
+
+const { version, license, engines } = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
+const OWNER = 'https://github.com/alessandracosteant';
 
 const ENGLISH = {
   locale: 'en-US',
@@ -23,6 +27,17 @@ const ENGLISH = {
     github: 'for private repositories, no limit for public ones',
     eas: 'for Expo and React Native',
     'xcode-cloud': 'with the paid Apple Developer Program',
+  },
+  badges: {
+    name: 'The project on GitHub',
+    star: 'Star',
+    follow: 'Follow',
+    license: 'License',
+    checks: 'Checks',
+    unknown: 'on GitHub',
+    success: 'passing',
+    failure: 'failing',
+    version: 'Version',
   },
   title: (minutes, builds) => `${minutes} free Mac minutes a month, plus ${builds} builds`,
 };
@@ -43,6 +58,17 @@ const ITALIAN = {
     github: 'per le repository private, senza limiti per quelle pubbliche',
     eas: 'per Expo e React Native',
     'xcode-cloud': "con l'Apple Developer Program, a pagamento",
+  },
+  badges: {
+    name: 'Il progetto su GitHub',
+    star: 'Stella',
+    follow: 'Segui',
+    license: 'Licenza',
+    checks: 'Test',
+    unknown: 'su GitHub',
+    success: 'superati',
+    failure: 'falliti',
+    version: 'Versione',
   },
   title: (minutes, builds) => `${minutes} minuti di Mac gratis al mese, più ${builds} build`,
 };
@@ -112,10 +138,31 @@ function website(text) {
   const minutes = free.reduce((sum, p) => sum + (minutesOf(p) ?? 0), 0);
   const builds = free.reduce((sum, p) => sum + (minutesOf(p) === null ? p.quota.limit : 0), 0);
   return {
+    badges: badges(text.badges),
     court: EXAMPLE.map((example, i) => square(example, i, text)).join('\n'),
     title: `<h2>${text.title(number(minutes, text), number(builds, text))}</h2>`,
     quotas: lanes(text),
   };
+}
+
+/** The page asks GitHub for the stars and the checks; without an answer it claims nothing. */
+function badges(text) {
+  const repo = `${OWNER}/buildhop`;
+  const badge = (href, label, value, data = '') =>
+    `<li><a class="badge" href="${href}"><span>${label}</span><b${data}>${value}</b></a></li>`;
+  return `<ul class="badges" aria-label="${text.name}">${[
+    badge(repo, text.star, '<i aria-hidden="true">★</i>', ' data-stars'),
+    badge(OWNER, text.follow, '@alessandracosteant'),
+    badge(`${repo}/blob/main/LICENSE`, text.license, license),
+    badge(
+      `${repo}/actions/workflows/ci.yml`,
+      text.checks,
+      text.unknown,
+      ` data-checks data-success="${text.success}" data-failure="${text.failure}"`,
+    ),
+    badge(`${repo}/blob/main/package.json`, text.version, version),
+    badge('https://nodejs.org/en/download', 'Node.js', engines.node.replace(/^>=(\d+\.\d+).*/, '$1+')),
+  ].join('')}</ul>`;
 }
 
 function square([id, share], index, text) {

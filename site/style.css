@@ -1,5 +1,18 @@
 /* Apple devices use their own San Francisco. Its licence does not allow serving it, so the others
    get Inter, its closest open relative. */
+/* Lines side by side, like the lanes of a track. For large words only. */
+@font-face {
+  font-family: 'Big Shoulders Inline';
+  src: url('fonts/big-shoulders-inline.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Big Shoulders';
+  src: url('fonts/big-shoulders.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
 @font-face {
   font-family: 'Inter';
   src: url('fonts/inter.woff2') format('woff2');
@@ -27,6 +40,9 @@
   --edge: clamp(20px, 5vw, 80px);
   --wide: 1360px;
   --labels: 2.95rem;
+  --lanes: 'Big Shoulders Inline', 'Big Shoulders', Impact, 'Arial Narrow', sans-serif;
+  --sign: 'Big Shoulders', Impact, 'Arial Narrow', sans-serif;
+  --hop: cubic-bezier(0.3, 1.6, 0.5, 1);
   --sans: -apple-system, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Helvetica Neue', Arial, sans-serif;
   --mono: 'SF Mono', 'Geist Mono', ui-monospace, monospace;
 }
@@ -66,17 +82,26 @@ a:hover {
 
 h1,
 h2 {
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.036em;
+  font-family: var(--lanes);
+  font-weight: 800;
+  line-height: 0.93;
+  text-transform: uppercase;
   text-wrap: balance;
-  font-size: clamp(2.1rem, 4.4vw, 3.9rem);
 }
 h1 {
-  font-size: clamp(2.7rem, min(6.9vw, 10.8vh), 6.1rem);
+  font-size: clamp(2.9rem, min(9.6vw, 14.5vh), 9rem);
 }
 h2 {
-  font-size: clamp(2.3rem, 5vw, 4.4rem);
+  font-size: clamp(3rem, 7vw, 6.4rem);
+  line-height: 1.06;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 code,
@@ -112,25 +137,35 @@ pre {
   overflow: clip;
 }
 
-/* Fine lines of another game, under the court. */
+/* The lanes of a running track pass under the court. */
 .hero::before,
 .hero::after {
+  --gap: clamp(9px, 1vw, 15px);
   content: '';
   position: absolute;
   border: 1px solid var(--court-line);
   border-radius: 50%;
+  box-shadow:
+    0 0 0 var(--gap) var(--court),
+    0 0 0 calc(var(--gap) + 1px) var(--court-line),
+    0 0 0 calc(var(--gap) * 2) var(--court),
+    0 0 0 calc(var(--gap) * 2 + 1px) var(--court-line),
+    0 0 0 calc(var(--gap) * 3) var(--court),
+    0 0 0 calc(var(--gap) * 3 + 1px) var(--court-line),
+    0 0 0 calc(var(--gap) * 4) var(--court),
+    0 0 0 calc(var(--gap) * 4 + 1px) var(--court-line);
 }
 .hero::before {
-  width: 58vw;
-  height: 58vw;
-  right: -17vw;
-  top: -31vw;
+  width: 44vw;
+  height: 44vw;
+  right: -14vw;
+  top: -20vw;
 }
 .hero::after {
-  width: 22vw;
-  height: 22vw;
-  right: 1vw;
-  top: -13vw;
+  width: 34vw;
+  height: 34vw;
+  left: -13vw;
+  bottom: -20vw;
 }
 .hero > * {
   position: relative;
@@ -157,21 +192,74 @@ pre {
   align-items: center;
   gap: 0.6rem;
   margin-right: auto;
-  font-size: 1.3rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font: 800 1.75rem/1 var(--sign);
+  letter-spacing: 0;
 }
 .brand svg {
   width: 2.1rem;
   height: 2.1rem;
 }
 
+h1 .word,
+.jump i {
+  display: inline-block;
+  font-style: normal;
+}
+.jump {
+  color: var(--paint);
+}
+
 .pitch {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 25rem);
-  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.4rem clamp(2rem, 5vw, 5rem);
   align-items: end;
-  padding-block: clamp(1rem, 3vh, 3.5rem) clamp(1.5rem, 3.6vh, 3rem);
+  padding-block: clamp(0.5rem, 2vh, 2.5rem) clamp(1.5rem, 3.6vh, 3rem);
+}
+.pitch h1 {
+  grid-column: 1 / -1;
+}
+.pitch p {
+  max-width: 46rem;
+  text-wrap: pretty;
+}
+
+/* The small signs of an open source project, painted like the squares. */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 29.5rem;
+  padding: 0;
+  list-style: none;
+}
+.badge {
+  display: flex;
+  font: 700 1.05rem/1 var(--sign);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  background: var(--court);
+  border: 1px solid var(--line);
+  transition: transform 0.25s var(--hop);
+}
+.badge span,
+.badge b {
+  padding: 0.42em 0.6em 0.38em;
+}
+.badge b {
+  font-weight: 800;
+  color: var(--court-ink);
+  background: var(--brass);
+}
+.badge b[data-now='failure'] {
+  color: var(--line);
+  background: var(--track);
+}
+.badge i {
+  font-style: normal;
+}
+.badge:hover {
+  transform: translateY(-4px);
 }
 .pitch p {
   font-size: 1.19rem;
@@ -187,15 +275,34 @@ pre {
   font-weight: 500;
 }
 .button {
-  padding: 0.72em 1.35em;
+  display: inline-flex;
+  gap: 0.55em;
+  align-items: center;
+  padding: 0.6em 1.1em 0.56em;
+  font: 800 1.3rem/1.1 var(--sign);
+  letter-spacing: 0.015em;
   color: var(--court-ink);
   background: var(--brass);
-  border-radius: 3px;
+  border: 1px solid transparent;
+  background-origin: border-box;
   text-decoration: none;
-  transition: filter 0.2s;
+  transition:
+    transform 0.25s var(--hop),
+    filter 0.2s;
 }
 .button:hover {
   filter: brightness(1.08);
+  transform: translateY(-4px);
+}
+.button svg {
+  width: 1em;
+  height: 1em;
+  fill: currentcolor;
+}
+.button.plain {
+  color: var(--line);
+  background: none;
+  border-color: var(--line);
 }
 
 .court {
@@ -266,10 +373,15 @@ pre {
 .number {
   bottom: 0.1em;
   left: 0.11em;
-  font-size: calc(var(--unit) * 0.54);
-  font-weight: 300;
-  line-height: 0.9;
-  letter-spacing: -0.05em;
+  font-family: var(--lanes);
+  /* Never tall enough to reach the labels. */
+  font-size: min(var(--unit) * 0.62, (var(--unit) - 3.6rem) / 0.9);
+  font-weight: 600;
+  line-height: 0.85;
+  transition: font-weight 0.35s;
+}
+.here .number {
+  font-weight: 900;
 }
 .level {
   position: absolute;
@@ -332,6 +444,28 @@ pre {
   border-radius: 0 999px 999px 0;
 }
 
+/* The rings of the last field open up when a build gets there. */
+.home {
+  position: relative;
+  overflow: clip;
+}
+.home::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-radial-gradient(
+    circle at var(--middle, 0 50%),
+    transparent 0 calc(var(--unit) * 0.105),
+    var(--paint) calc(var(--unit) * 0.11) calc(var(--unit) * 0.12),
+    transparent calc(var(--unit) * 0.125)
+  );
+  opacity: 0.28;
+  transform-origin: var(--middle, 0 50%);
+}
+.home span {
+  position: relative;
+}
+
 .hopper,
 .shadow {
   visibility: hidden;
@@ -352,6 +486,9 @@ pre {
 .ready .hopper,
 .ready .shadow {
   visibility: visible;
+}
+.hopper {
+  transform-origin: 50% 90%;
 }
 .hopper svg {
   display: block;
@@ -377,9 +514,15 @@ pre {
   font-weight: 500;
 }
 .hint {
-  max-width: 22rem;
+  max-width: 24rem;
   text-align: right;
   font-size: 1rem;
+}
+.controls {
+  display: flex;
+  gap: 1.25rem;
+  justify-content: end;
+  margin-top: 0.35rem;
 }
 .hint button {
   padding: 0;
@@ -412,6 +555,14 @@ pre {
   align-items: end;
   padding-block: clamp(4.5rem, 12vh, 8.5rem) clamp(2rem, 5vh, 3.5rem);
 }
+.track h2 {
+  grid-column: 1 / -1;
+}
+.track .intro p {
+  max-width: 46rem;
+  grid-column: 1 / -1;
+  font-size: 1.19rem;
+}
 .lanes {
   /* The lanes cross the whole page, while their text stays in the column. */
   --side: max(var(--edge), (100vw - var(--wide)) / 2);
@@ -424,7 +575,7 @@ pre {
 .lanes th,
 .lanes td {
   padding: 0;
-  height: 4.1rem;
+  height: 4.6rem;
   vertical-align: middle;
 }
 .lanes th {
@@ -450,14 +601,14 @@ pre {
 .bar {
   flex: none;
   width: calc((100% - 15rem) * var(--part));
-  height: 8px;
+  height: 12px;
   background: var(--line);
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 6px 6px 0;
 }
 .ticks {
   flex: none;
   width: calc(var(--count) * 16px - 4px);
-  height: 8px;
+  height: 12px;
   background: repeating-linear-gradient(90deg, var(--line) 0 12px, transparent 12px 16px);
 }
 .amount {
@@ -465,9 +616,11 @@ pre {
 }
 .amount b {
   white-space: nowrap;
-  font-size: 1.15rem;
+  font-family: var(--sign);
+  font-size: 1.7rem;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
+  font-weight: 800;
 }
 .amount small {
   display: block;
@@ -502,7 +655,7 @@ pre {
 .rules h2,
 .facts h2 {
   color: var(--court);
-  font-size: clamp(1.8rem, 3.1vw, 2.7rem);
+  font-size: clamp(2.8rem, 5vw, 4.6rem);
 }
 .sum {
   margin-top: 1.75rem;
@@ -522,7 +675,11 @@ pre {
   list-style: none;
 }
 .rules li {
-  padding-block: 1.7rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 10.5rem;
+  gap: 1rem 2rem;
+  align-items: center;
+  padding-block: 1.6rem;
   border-top: 1px solid var(--court);
 }
 .rules li:last-child {
@@ -531,13 +688,65 @@ pre {
 .rules strong {
   display: block;
   margin-bottom: 0.4rem;
-  font-size: 1.45rem;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  font: 800 2rem/1 var(--sign);
+  letter-spacing: 0.005em;
+}
+
+.rules code {
+  white-space: nowrap;
+}
+.sum code {
+  white-space: inherit;
 }
 .rules p {
   max-width: 60ch;
+}
+.scene {
+  width: 100%;
+  overflow: visible;
+}
+.scene * {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.scene .edge {
+  fill: none;
+  stroke: var(--court);
+  stroke-width: 2;
+}
+.scene .fill,
+.scene .coin circle {
+  fill: var(--paint);
+}
+.scene .app,
+.scene .one {
+  fill: var(--court);
+}
+.scene .spare {
+  fill: none;
+  stroke: var(--court);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+.scene .cross,
+.scene .coin path {
+  fill: none;
+  stroke: var(--track);
+  stroke-width: 3.5;
+}
+.scene .coin path {
+  stroke: var(--court);
+  stroke-width: 2.5;
+}
+.scene .to-fullest {
+  transform: translate(42px, 31px);
+}
+.scene .leaves {
+  transform: translate(48px, 0);
+  opacity: 0.25;
+}
+.scene .waits {
+  transform: translate(42px, 0);
 }
 
 .begin {
@@ -570,7 +779,6 @@ pre {
   color: var(--line);
   background: transparent;
   border: 1px solid #55605a;
-  border-radius: 3px;
   cursor: pointer;
 }
 .step button:hover {
@@ -582,7 +790,6 @@ pre {
   line-height: 1.8;
   background: #0a0f0d;
   border: 1px solid #26302b;
-  border-radius: 4px;
 }
 .begin .note {
   max-width: 62ch;
@@ -596,7 +803,7 @@ pre {
 }
 .facts h2 {
   margin-bottom: 1.5rem;
-  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-size: clamp(2.8rem, 4.6vw, 4.2rem);
 }
 .facts p + p {
   margin-top: 1rem;
@@ -621,6 +828,34 @@ pre {
   font: 500 0.98rem/1.7 var(--mono);
 }
 
+/* --- an open door --- */
+
+.part {
+  color: var(--line);
+  background: var(--track);
+  border-top: var(--stroke) solid var(--line);
+}
+.part .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  padding-block: clamp(4rem, 11vh, 7.5rem);
+}
+.part p {
+  max-width: 46ch;
+  margin-top: 1.25rem;
+  text-wrap: pretty;
+  font-size: 1.19rem;
+}
+.join {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
 .bottom {
   color: var(--line);
   background: var(--court);
@@ -636,10 +871,139 @@ pre {
   flex: 1 1 24rem;
 }
 
+/* --- movement --- */
+
+@media (prefers-reduced-motion: no-preference) {
+  h1 .word {
+    animation: hop-in 0.7s calc(var(--i) * 80ms) var(--hop) both;
+  }
+  .badges li {
+    animation: hop-in 0.5s 0.7s var(--hop) both;
+  }
+  .hero::before,
+  .hero::after {
+    animation: open 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .moves h2 {
+    font-weight: 100;
+    transition: font-weight 1.1s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .moves h2.in {
+    font-weight: 800;
+  }
+  .in .to-fullest {
+    animation: to-fullest 1.1s 0.3s both;
+  }
+  .in .stuck {
+    animation: stuck 0.5s 0.5s both;
+  }
+  .in .cross {
+    animation: pop 0.4s 0.95s var(--hop) both;
+  }
+  .in .leaves {
+    animation: leaves 0.7s 0.5s ease-in both;
+  }
+  .in .waits {
+    animation: waits 0.7s 1.25s both;
+  }
+  .in .spare {
+    animation: spare 1.3s 0.3s both;
+  }
+  .in .coin {
+    animation: coin 1.4s 0.3s both;
+  }
+}
+@keyframes hop-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em) rotate(-3deg);
+  }
+}
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes to-fullest {
+  from {
+    transform: none;
+  }
+  45% {
+    transform: translate(22px, -12px);
+    animation-timing-function: ease-in;
+  }
+  80% {
+    transform: translate(42px, 31px) scale(1.2, 0.75);
+  }
+}
+@keyframes stuck {
+  20%,
+  60% {
+    transform: translateX(-4px);
+  }
+  40%,
+  80% {
+    transform: translateX(4px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+@keyframes leaves {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes waits {
+  from {
+    transform: none;
+  }
+  50% {
+    transform: translate(21px, -26px);
+    animation-timing-function: ease-in;
+  }
+  82% {
+    transform: translate(42px, 0) scale(1.2, 0.75);
+  }
+}
+@keyframes spare {
+  40% {
+    transform: translateX(-13px) scale(0.8, 1.1);
+  }
+  70% {
+    transform: translateX(7px);
+  }
+}
+@keyframes coin {
+  from {
+    opacity: 0;
+    transform: translateY(-46px);
+    animation-timing-function: ease-in;
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.15, 0.8);
+    animation-timing-function: ease-out;
+  }
+  60% {
+    transform: translateY(-24px);
+    animation-timing-function: ease-in;
+  }
+  80% {
+    transform: scale(1.08, 0.9);
+  }
+}
+
 /* --- smaller grounds --- */
 
 @media (max-width: 900px) {
   .pitch,
+  .part .wrap,
   .track .intro,
   .rules .wrap,
   .steps,
@@ -653,6 +1017,9 @@ pre {
     order: -1;
     max-width: none;
     text-align: left;
+  }
+  .controls {
+    justify-content: start;
   }
 }
 
@@ -709,6 +1076,7 @@ pre {
     grid-column: 1 / span 4;
     place-items: center;
     margin: 0;
+    --middle: 50% 0;
     padding: 0 0 0.4rem 38%;
     border-radius: 0 0 999px 999px;
   }
@@ -718,14 +1086,24 @@ pre {
   .top {
     gap: 1.1rem;
   }
+  h1 {
+    font-size: 15vw;
+  }
   .hero::before {
-    width: 130vw;
-    height: 130vw;
+    width: 110vw;
+    height: 110vw;
     right: -60vw;
-    top: -50vw;
+    top: -30vw;
   }
   .hero::after {
     display: none;
+  }
+  .rules li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scene {
+    order: -1;
+    width: 8.25rem;
   }
 
   .lanes tr {
@@ -762,7 +1140,9 @@ pre {
   .level,
   .stone,
   [aria-pressed='true'] .stone,
-  .button {
+  .button,
+  .badge,
+  .number {
     transition: none;
   }
 }

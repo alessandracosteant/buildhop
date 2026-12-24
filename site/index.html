@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://api.github.com"
     />
     <title>buildhop: iOS builds on free CI plans</title>
     <meta
@@ -25,6 +25,7 @@
     <link rel="alternate" hreflang="en" href="https://alessandracosteant.github.io/buildhop/" />
     <link rel="alternate" hreflang="it" href="https://alessandracosteant.github.io/buildhop/it/" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/big-shoulders-inline.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="court.js"></script>
   </head>
@@ -47,7 +48,15 @@
         <a href="https://github.com/alessandracosteant/buildhop">GitHub</a>
       </nav>
       <div class="pitch wrap">
-        <h1>When the free minutes run out, hop.</h1>
+        <h1>
+          <span class="word" style="--i: 0">When</span> <span class="word" style="--i: 1">the</span>
+          <span class="word" style="--i: 2">free</span> <span class="word" style="--i: 3">minutes</span>
+          <span class="word" style="--i: 4">run</span> <span class="word" style="--i: 5">out,</span>
+          <span class="word" style="--i: 6"
+            ><span class="jump" aria-hidden="true"><i>h</i><i>o</i><i>p</i><i>.</i></span
+            ><span class="sr">hop.</span></span
+          >
+        </h1>
         <div>
           <p>
             buildhop runs your iOS builds on the free plans of nine CI services. When one runs out, your build
@@ -58,6 +67,41 @@
             ><a href="https://github.com/alessandracosteant/buildhop">Source on GitHub</a>
           </div>
         </div>
+        <!-- badges:start -->
+
+        <ul class="badges" aria-label="The project on GitHub">
+          <li>
+            <a class="badge" href="https://github.com/alessandracosteant/buildhop"
+              ><span>Star</span><b data-stars><i aria-hidden="true">★</i></b></a
+            >
+          </li>
+          <li>
+            <a class="badge" href="https://github.com/alessandracosteant"
+              ><span>Follow</span><b>@alessandracosteant</b></a
+            >
+          </li>
+          <li>
+            <a class="badge" href="https://github.com/alessandracosteant/buildhop/blob/main/LICENSE"
+              ><span>License</span><b>MIT</b></a
+            >
+          </li>
+          <li>
+            <a class="badge" href="https://github.com/alessandracosteant/buildhop/actions/workflows/ci.yml"
+              ><span>Checks</span
+              ><b data-checks data-success="passing" data-failure="failing">on GitHub</b></a
+            >
+          </li>
+          <li>
+            <a class="badge" href="https://github.com/alessandracosteant/buildhop/blob/main/package.json"
+              ><span>Version</span><b>0.1.0</b></a
+            >
+          </li>
+          <li>
+            <a class="badge" href="https://nodejs.org/en/download"><span>Node.js</span><b>22.12+</b></a>
+          </li>
+        </ul>
+
+        <!-- badges:end -->
       </div>
       <div class="wrap">
         <ol class="court" aria-label="Nine CI services as the squares of a hopscotch court">
@@ -183,7 +227,7 @@
           </li>
 
           <!-- court:end -->
-          <li class="home">Built</li>
+          <li class="home"><span>Built</span></li>
           <li class="shadow" role="presentation"></li>
           <li class="hopper" role="presentation">
             <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -201,7 +245,10 @@
           <div class="log" role="log" lang="en"></div>
           <p class="hint">
             Pick a square to use up its quota, and see where the build goes. The figures are examples.
-            <button type="button" class="clear">Clear the stones</button>
+            <span class="controls"
+              ><button type="button" class="pause" data-play="Play">Pause</button>
+              <button type="button" class="clear">Clear the stones</button></span
+            >
           </p>
         </div>
       </div>
@@ -389,33 +436,79 @@
           </div>
           <ul>
             <li>
-              <strong>The fullest plan goes first.</strong>
-              <p>
-                buildhop reads what is left on each service, sets aside enough for a slow build, and starts
-                where the largest share remains. <code>buildhop build --dry-run</code> shows the figures.
-              </p>
+              <div>
+                <strong>The fullest plan goes first.</strong>
+                <p>
+                  buildhop reads what is left on each service, sets aside enough for a slow build, and starts
+                  where the largest share remains. <code>buildhop build --dry-run</code> shows the figures.
+                </p>
+              </div>
+              <svg class="scene" viewBox="0 0 132 76" aria-hidden="true">
+                <rect class="fill" x="6" y="62" width="36" height="10" />
+                <rect class="edge" x="6" y="36" width="36" height="36" />
+                <rect class="fill" x="48" y="40" width="36" height="32" />
+                <rect class="edge" x="48" y="36" width="36" height="36" />
+                <rect class="fill" x="90" y="54" width="36" height="18" />
+                <rect class="edge" x="90" y="36" width="36" height="36" />
+                <rect class="app to-fullest" x="15" y="14" width="18" height="18" rx="4.5" />
+              </svg>
             </li>
             <li>
-              <strong>A compile error never hops.</strong>
-              <p>
-                It would come back on every service and waste their quotas. Only an empty quota or a broken
-                service makes the build move.
-              </p>
+              <div>
+                <strong>A compile error never hops.</strong>
+                <p>
+                  It would come back on every service and waste their quotas. Only an empty quota or a broken
+                  service makes the build move.
+                </p>
+              </div>
+              <svg class="scene" viewBox="0 0 132 76" aria-hidden="true">
+                <rect class="fill" x="27" y="52" width="36" height="20" />
+                <rect class="edge" x="27" y="36" width="36" height="36" />
+                <rect class="fill" x="69" y="40" width="36" height="32" />
+                <rect class="edge" x="69" y="36" width="36" height="36" />
+                <rect class="app stuck" x="36" y="45" width="18" height="18" rx="4.5" />
+                <path class="cross" d="M40 10l12 12M52 10l-12 12" />
+              </svg>
             </li>
             <li>
-              <strong>Never two builds at once.</strong>
-              <p>
-                The old build must be over before a new one starts. If buildhop cannot be sure, it stops and
-                tells you what to check.
-              </p>
+              <div>
+                <strong>Never two builds at once.</strong>
+                <p>
+                  The old build must be over before a new one starts. If buildhop cannot be sure, it stops and
+                  tells you what to check.
+                </p>
+              </div>
+              <svg class="scene" viewBox="0 0 132 76" aria-hidden="true">
+                <rect class="fill" x="48" y="50" width="36" height="22" />
+                <rect class="edge" x="48" y="36" width="36" height="36" />
+                <rect class="app leaves" x="57" y="45" width="18" height="18" rx="4.5" />
+                <rect class="app waits" x="15" y="45" width="18" height="18" rx="4.5" />
+              </svg>
             </li>
             <li>
-              <strong>One account per service.</strong>
-              <p>No spare accounts, no automatic sign-ups, no ways around the limits.</p>
+              <div>
+                <strong>One account per service.</strong>
+                <p>No spare accounts, no automatic sign-ups, no ways around the limits.</p>
+              </div>
+              <svg class="scene" viewBox="0 0 132 76" aria-hidden="true">
+                <rect class="fill" x="48" y="50" width="36" height="22" />
+                <rect class="edge" x="48" y="36" width="36" height="36" />
+                <circle class="one" cx="66" cy="54" r="9" />
+                <circle class="spare" cx="108" cy="54" r="9" />
+              </svg>
             </li>
             <li>
-              <strong>It never turns on a paid plan.</strong>
-              <p>It also tells you how to keep each service from charging you.</p>
+              <div>
+                <strong>It never turns on a paid plan.</strong>
+                <p>It also tells you how to keep each service from charging you.</p>
+              </div>
+              <svg class="scene" viewBox="0 0 132 76" aria-hidden="true">
+                <path class="edge" d="M20 58h92" />
+                <g class="coin">
+                  <circle cx="66" cy="46" r="11" />
+                  <path d="M66 40v12" />
+                </g>
+              </svg>
             </li>
           </ul>
         </div>
@@ -495,6 +588,48 @@ buildhop build</code></pre>
               >.
             </p>
           </div>
+        </div>
+      </section>
+      <section class="part">
+        <div class="wrap">
+          <div>
+            <h2>Take part</h2>
+            <p>
+              buildhop is free and open source, under the MIT license. The most useful help is a build on a
+              service that has not been tested yet.
+            </p>
+          </div>
+          <ul class="join">
+            <li>
+              <a class="button" href="https://github.com/alessandracosteant/buildhop"
+                ><svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M8 1.2l2.1 4.4 4.8.6-3.5 3.3.9 4.8L8 12l-4.3 2.3.9-4.8L1.1 6.2l4.8-.6z" /></svg
+                >Star on GitHub</a
+              >
+            </li>
+            <li>
+              <a class="button plain" href="https://github.com/alessandracosteant"
+                ><svg viewBox="0 0 16 16" aria-hidden="true">
+                  <circle cx="8" cy="5" r="3.2" />
+                  <path d="M1.8 15c.4-3.6 2.9-5.4 6.2-5.4s5.8 1.8 6.2 5.4z" /></svg
+                >Follow @alessandracosteant</a
+              >
+            </li>
+            <li>
+              <a
+                class="button plain"
+                href="https://github.com/alessandracosteant/buildhop/blob/main/CONTRIBUTING.md"
+                >Contribute</a
+              >
+            </li>
+            <li>
+              <a
+                class="button plain"
+                href="https://github.com/alessandracosteant/buildhop/issues/new?template=provider-report.yml"
+                >Report a test</a
+              >
+            </li>
+          </ul>
         </div>
       </section>
     </main>
