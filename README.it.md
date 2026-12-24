@@ -1,5 +1,7 @@
 # buildhop
 
+![I piani gratuiti di nove servizi CI disegnati come il gioco della campana: un sasso segna quello esaurito e la build lo salta.](site/og.png)
+
 **Lancia build iOS con i piani gratuiti di nove servizi CI e passa al successivo quando la quota finisce.**
 
 [English](README.md) · [Configurare i provider](docs/providers.md) · [Firma Apple](docs/signing.md) · [Architettura](docs/architecture.md)

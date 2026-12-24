@@ -1,5 +1,7 @@
 # buildhop
 
+![The free plans of nine CI services drawn as a hopscotch court: a stone marks the one that ran out, and the build hops over it.](site/og.png)
+
 **Run iOS builds on the free plans of nine CI services, and hop to the next one when a quota runs out.**
 
 [Italiano](README.it.md) · [Provider setup](docs/providers.md) · [Apple signing](docs/signing.md) · [Architecture](docs/architecture.md)
