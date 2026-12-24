@@ -1,0 +1,470 @@
+{
+  "providers": [
+    {
+      "id": "github",
+      "name": "GitHub Actions",
+      "maturity": "beta",
+      "plan": "Free",
+      "quota": {
+        "unit": "usd",
+        "limit": 12,
+        "reset": "billing-cycle",
+        "source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+        "verifiedAt": "2026-12-24"
+      },
+      "cost": {
+        "kind": "per-minute",
+        "rate": 0.062,
+        "roundUp": true,
+        "source": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+        "verifiedAt": "2026-12-24"
+      },
+      "buildTimeoutMinutes": 360,
+      "frameworks": ["expo", "react-native", "flutter", "swift"],
+      "targets": ["simulator", "unsigned", "signed", "testflight"],
+      "usage": "api-or-ledger",
+      "overage": {
+        "risk": "opt-in",
+        "advice": "Without a payment method usage stops at the included amount. With one on file, set the Actions budget to $0 and enable \"Stop usage when budget limit is reached\".",
+        "source": "https://docs.github.com/en/billing/how-tos/set-up-budgets",
+        "verifiedAt": "2026-12-24"
+      },
+      "facts": [
+        {
+          "topic": "public-repositories",
+          "text": "Standard GitHub-hosted runners are free for public repositories; excessive usage may be restricted.",
+          "source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+          "verifiedAt": "2026-12-24"
+        },
+        {
+          "topic": "pro-plan",
+          "text": "GitHub Pro includes $18 of compute per month instead of $12.",
+          "source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+          "verifiedAt": "2026-12-24"
+        },
+        {
+          "topic": "timeout",
+          "text": "Jobs on GitHub-hosted runners stop after 6 hours.",
+          "source": "https://docs.github.com/en/actions/reference/limits",
+          "verifiedAt": "2026-12-24"
+        },
+        {
+          "topic": "usage-api",
+          "text": "The billing usage API needs a classic personal access token; fine-grained tokens are not supported.",
+          "source": "https://docs.github.com/en/billing/tutorials/automate-usage-reporting",
+          "verifiedAt": "2026-12-24"
+        },
+        {
+          "topic": "one-account",
+          "text": "One person may keep at most one free account, plus one machine account.",
+          "source": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+          "verifiedAt": "2026-12-24"
+        },
+        {
+          "topic": "quota-signal",
+          "text": "The API does not document how an exhausted quota looks: buildhop recognises jobs that never started from their annotation, which is a heuristic.",
+          "source": "https://github.com/orgs/community/discussions/166876",
+          "verifiedAt": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "eas",
+      "name": "Expo EAS Build",
+      "maturity": "beta",
+      "plan": "Free",
+      "quota": {
+        "unit": "builds",
+        "limit": 15,
+        "reset": "calendar-month",
+        "source": "https://expo.dev/pricing",
+        "verifiedAt": "2026-12-24"
+      },
+      "cost": {
+        "kind": "per-build",
+        "source": "https://expo.dev/pricing",
+        "verifiedAt": "2026-12-24"
+      },
+      "buildTimeoutMinutes": 45,
+      "frameworks": ["expo", "react-native"],
+      "targets": ["simulator", "signed", "testflight"],
+      "usage": "api",
+      "overage": {
+        "risk": "none",
+        "advice": "The Free plan cannot incur overage. buildhop refuses to use an account on a paid plan, where extra builds are billed.",
+        "source": "https://docs.expo.dev/billing/faq",
+        "verifiedAt": "2026-12-24"
+      },
+      "facts": [
+        {
+          "topic": "fair-use",
+          "text": "The Free plan is for pre-revenue, proof-of-concept, hobby and student projects; projects above $1,500 of monthly revenue need a paid plan.",
+          "source": "https://expo.dev/acceptable-use",
+          "verifiedAt": "2026-12-24"
+        },
+        {
+          "topic": "one-account",
+          "text": "One person may not keep more than one account without payment, and accounts may not be registered by bots.",
+          "source": "https://expo.dev/terms",
+          "verifiedAt": "2026-12-24"
+        },
+        {
+          "topic": "queue",
+          "text": "Free builds run with low priority and one macOS build at a time.",
+          "source": "https://expo.dev/pricing",
+          "verifiedAt": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "codemagic",
+      "name": "Codemagic",
+      "maturity": "beta",
+      "plan": "Free (personal account)",
+      "quota": {
+        "unit": "minutes",
+        "limit": 250,
+        "reset": "calendar-month",
+        "source": "https://docs.codemagic.io/billing/pricing/",
+        "verifiedAt": "2026-12-24"
+      },
+      "cost": {
+        "kind": "per-minute",
+        "rate": 1,
+        "source": "https://docs.codemagic.io/billing/pricing/",
+        "verifiedAt": "2026-12-24"
+      },
+      "buildTimeoutMinutes": null,
+      "frameworks": ["expo", "react-native", "flutter", "swift"],
+      "targets": ["simulator", "unsigned", "signed", "testflight"],
+      "usage": "derived",
+      "overage": {
+        "risk": "opt-in",
+        "advice": "Extra minutes ($0.095 per minute) are charged only when billing is enabled. Keep billing disabled in the account settings.",
+        "source": "https://docs.codemagic.io/billing/pricing/",
+        "verifiedAt": "2026-12-24"
+      },
+      "facts": [
+        {
+          "topic": "teams",
+          "text": "Free minutes belong to personal accounts only, not to Teams.",
+          "source": "https://docs.codemagic.io/billing/pricing/",
+          "verifiedAt": "2026-12-24"
+        },
+        {
+          "topic": "service-errors",
+          "text": "Builds that fail because of a Codemagic service error are not counted.",
+          "source": "https://docs.codemagic.io/billing/pricing/",
+          "verifiedAt": "2026-12-24"
+        },
+        {
+          "topic": "quota-signal",
+          "text": "Starting a build answers 402 when no free build time is left.",
+          "source": "https://codemagic.io/api/v3/schema",
+          "verifiedAt": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "bitrise",
+      "name": "Bitrise",
+      "maturity": "beta",
+      "plan": "Hobby",
+      "quota": {
+        "unit": "minutes",
+        "limit": 500,
+        "reset": "billing-cycle",
+        "source": "https://bitrise.io/pricing",
+        "verifiedAt": "2026-12-24"
+      },
+      "cost": {
+        "kind": "per-minute",
+        "rate": 1,
+        "source": "https://bitrise.io/pricing",
+        "verifiedAt": "2026-12-24"
+      },
+      "buildTimeoutMinutes": 90,
+      "frameworks": ["expo", "react-native", "flutter", "swift"],
+      "targets": ["simulator", "unsigned", "signed", "testflight"],
+      "usage": "derived",
+      "overage": {
+        "risk": "opt-in",
+        "advice": "The Hobby plan asks for a credit card to verify the account. Leave pay-as-you-go switched off, so that builds stop at the included minutes.",
+        "source": "https://bitrise.io/pricing",
+        "verifiedAt": "2026-12-24"
+      },
+      "facts": [
+        {
+          "topic": "private-apps",
+          "text": "One private app; public apps are unlimited.",
+          "source": "https://bitrise.io/pricing",
+          "verifiedAt": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "circleci",
+      "name": "CircleCI",
+      "maturity": "beta",
+      "plan": "Free",
+      "quota": {
+        "unit": "credits",
+        "limit": 30000,
+        "reset": "billing-cycle",
+        "source": "https://circleci.com/pricing/price-list/",
+        "verifiedAt": "2026-12-24"
+      },
+      "cost": {
+        "kind": "per-minute",
+        "rate": 200,
+        "source": "https://circleci.com/pricing/price-list/",
+        "verifiedAt": "2026-12-24"
+      },
+      "buildTimeoutMinutes": null,
+      "frameworks": ["expo", "react-native", "flutter", "swift"],
+      "targets": ["simulator", "unsigned", "signed", "testflight"],
+      "usage": "derived",
+      "overage": {
+        "risk": "none",
+        "advice": "On the Free plan builds are blocked at 0 credits.",
+        "source": "https://circleci.com/docs/guides/plans-pricing/credits/",
+        "verifiedAt": "2026-12-24"
+      },
+      "facts": [
+        {
+          "topic": "machine",
+          "text": "The m4pro.medium macOS machine costs 200 credits per minute, so 30,000 credits are 150 minutes.",
+          "source": "https://circleci.com/pricing/price-list/",
+          "verifiedAt": "2026-12-24"
+        },
+        {
+          "topic": "other-usage",
+          "text": "Storage, network and Linux jobs draw from the same credits, so the figure shown by buildhop is a lower bound.",
+          "source": "https://circleci.com/docs/guides/plans-pricing/credits/",
+          "verifiedAt": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "azure",
+      "name": "Azure Pipelines",
+      "maturity": "beta",
+      "plan": "Free tier",
+      "quota": {
+        "unit": "minutes",
+        "limit": 1800,
+        "reset": "billing-cycle",
+        "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs",
+        "verifiedAt": "2026-12-24"
+      },
+      "cost": {
+        "kind": "per-minute",
+        "rate": 1,
+        "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs",
+        "verifiedAt": "2026-12-24"
+      },
+      "buildTimeoutMinutes": 60,
+      "frameworks": ["expo", "react-native", "flutter", "swift"],
+      "targets": ["simulator", "unsigned", "signed", "testflight"],
+      "usage": "derived",
+      "overage": {
+        "risk": "opt-in",
+        "advice": "The free grant must be enabled by linking an Azure subscription. Charges start only if you buy parallel jobs: leave the paid parallel job count at 0.",
+        "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs",
+        "verifiedAt": "2026-12-24"
+      },
+      "facts": [
+        {
+          "topic": "concurrency",
+          "text": "One Microsoft-hosted job at a time, macOS included.",
+          "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs",
+          "verifiedAt": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "semaphore",
+      "name": "Semaphore",
+      "maturity": "beta",
+      "plan": "Free credits",
+      "quota": {
+        "unit": "usd",
+        "limit": 15,
+        "reset": "billing-cycle",
+        "source": "https://semaphore.io/pricing",
+        "verifiedAt": "2026-12-24"
+      },
+      "cost": {
+        "kind": "per-minute",
+        "rate": 0.09,
+        "source": "https://semaphore.io/pricing",
+        "verifiedAt": "2026-12-24"
+      },
+      "buildTimeoutMinutes": null,
+      "frameworks": ["expo", "react-native", "flutter", "swift"],
+      "targets": ["simulator", "unsigned", "signed", "testflight"],
+      "usage": "derived",
+      "overage": {
+        "risk": "possible",
+        "advice": "The documentation does not state clearly what happens after the free credits when a card is on file. Do not add a payment method, or set a spending budget first.",
+        "source": "https://docs.semaphore.io/using-semaphore/billing",
+        "verifiedAt": "2026-12-24"
+      },
+      "facts": [
+        {
+          "topic": "machine",
+          "text": "Prices refer to the a2-standard-4 macOS machine.",
+          "source": "https://semaphore.io/pricing",
+          "verifiedAt": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "xcode-cloud",
+      "name": "Xcode Cloud",
+      "maturity": "beta",
+      "plan": "Included with the Apple Developer Program",
+      "quota": {
+        "unit": "minutes",
+        "limit": 1500,
+        "reset": "billing-cycle",
+        "source": "https://developer.apple.com/xcode-cloud/",
+        "verifiedAt": "2026-12-24"
+      },
+      "cost": {
+        "kind": "per-minute",
+        "rate": 1,
+        "source": "https://developer.apple.com/xcode-cloud/",
+        "verifiedAt": "2026-12-24"
+      },
+      "buildTimeoutMinutes": null,
+      "frameworks": ["expo", "react-native", "flutter", "swift"],
+      "targets": ["simulator", "signed", "testflight"],
+      "usage": "derived",
+      "overage": {
+        "risk": "opt-in",
+        "advice": "More hours are charged only after subscribing to a larger plan in App Store Connect. Stay on the 25 hours included with the membership.",
+        "source": "https://developer.apple.com/xcode-cloud/",
+        "verifiedAt": "2026-12-24"
+      },
+      "facts": [
+        {
+          "topic": "membership",
+          "text": "25 compute hours per month are included with the paid Apple Developer Program membership.",
+          "source": "https://developer.apple.com/xcode-cloud/",
+          "verifiedAt": "2026-12-24"
+        },
+        {
+          "topic": "no-cancel",
+          "text": "The App Store Connect API has no call to cancel a build, so buildhop never hops away from an Xcode Cloud build that is still active.",
+          "source": "https://developer.apple.com/documentation/appstoreconnectapi",
+          "verifiedAt": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "appcircle",
+      "name": "Appcircle",
+      "maturity": "experimental",
+      "plan": "Starter",
+      "quota": {
+        "unit": "builds",
+        "limit": 20,
+        "reset": "provider-date",
+        "source": "https://appcircle.io/pricing",
+        "verifiedAt": "2026-12-24"
+      },
+      "cost": {
+        "kind": "per-build",
+        "source": "https://appcircle.io/pricing",
+        "verifiedAt": "2026-12-24"
+      },
+      "buildTimeoutMinutes": 30,
+      "frameworks": ["expo", "react-native", "flutter", "swift"],
+      "targets": ["simulator", "unsigned", "signed", "testflight"],
+      "usage": "api",
+      "overage": {
+        "risk": "possible",
+        "advice": "The terms reserve the right to ask for extra charges after excessive use beyond the plan limits. buildhop stops at the plan limit; do not add a payment method.",
+        "source": "https://appcircle.io/terms-of-service",
+        "verifiedAt": "2026-12-24"
+      },
+      "facts": [
+        {
+          "topic": "undocumented-responses",
+          "text": "Response formats are not documented; buildhop follows the official open source command line client and validates every answer.",
+          "source": "https://github.com/appcircleio/appcircle-cli",
+          "verifiedAt": "2026-12-24"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Harness",
+      "reason": "Free credits cover macOS, but usage beyond them is invoiced in arrears instead of being blocked.",
+      "source": "https://www.harness.io/pricing",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "name": "Buildkite",
+      "reason": "The Free plan has no hosted Mac minutes.",
+      "source": "https://buildkite.com/pricing",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "name": "GitLab.com",
+      "reason": "Hosted macOS runners need Premium, Ultimate or the open source programme.",
+      "source": "https://docs.gitlab.com/ci/runners/hosted_runners/macos/",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "name": "Cirrus CI",
+      "reason": "The service was shut down on 2026-06-01.",
+      "source": "https://cirruslabs.org/",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "name": "Travis CI",
+      "reason": "No recurring free macOS minutes were found.",
+      "source": "https://www.travis-ci.com/pricing/",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "name": "AppVeyor",
+      "reason": "No free hosted macOS builds were found.",
+      "source": "https://www.appveyor.com/pricing/",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "name": "Buddy",
+      "reason": "Only a time-limited trial.",
+      "source": "https://buddy.works/pricing",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "name": "Capawesome Cloud",
+      "reason": "Only a time-limited trial.",
+      "source": "https://capawesome.io/cloud/pricing/",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "name": "Capgo Builder",
+      "reason": "Only a time-limited trial.",
+      "source": "https://capgo.app/pricing/",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "name": "Bitbucket Pipelines",
+      "reason": "No hosted macOS runners were found.",
+      "source": "https://support.atlassian.com/bitbucket-cloud/docs/runners/",
+      "verifiedAt": "2026-12-24"
+    },
+    {
+      "name": "Ionic Appflow",
+      "reason": "No free iOS builds were found.",
+      "source": "https://ionic.io/appflow",
+      "verifiedAt": "2026-12-24"
+    }
+  ]
+}
