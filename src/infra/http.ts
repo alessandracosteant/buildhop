@@ -8,11 +8,14 @@ import type { Redactor } from './redact.js';
 
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 
+type Headers = Readonly<Record<string, string>>;
+
 export interface HttpOptions {
   /** Hosts that may receive the default headers. `*.example.com` matches subdomains only. */
   hosts: readonly string[];
   redactor: Redactor;
-  headers?: Readonly<Record<string, string>>;
+  /** Credentials. A function is called for every request, so short-lived tokens can be renewed. */
+  headers?: Headers | (() => Promise<Headers>);
   fetch?: FetchLike;
   sleep?: (ms: number) => Promise<void>;
   timeoutMs?: number;
@@ -151,7 +154,7 @@ export class HttpClient {
     let url = start;
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
       if (new URL(url).protocol !== 'https:') throw new Error('Downloads must use https');
-      const headers = authenticated && new URL(url).origin === origin ? this.#options.headers : {};
+      const headers = authenticated && new URL(url).origin === origin ? await this.#credentials() : {};
       const response = await this.#request(url, { headers: { ...headers } }, false);
       const location = response.headers.get('location');
       if (response.status >= 300 && response.status < 400 && location !== null) {
@@ -169,7 +172,7 @@ export class HttpClient {
     const method = request.method ?? 'GET';
     const headers: Record<string, string> = {
       accept: 'application/json',
-      ...this.#options.headers,
+      ...(await this.#credentials()),
       ...request.headers,
     };
     const init: RequestInit = { method, headers };
@@ -180,6 +183,11 @@ export class HttpClient {
     const response = await this.#request(request.url, init, true);
     if (response.ok) return response;
     throw await this.#httpError(method, request.url, response);
+  }
+
+  async #credentials(): Promise<Headers> {
+    const { headers } = this.#options;
+    return typeof headers === 'function' ? headers() : (headers ?? {});
   }
 
   async #request(url: string, init: RequestInit, timed: boolean): Promise<Response> {
