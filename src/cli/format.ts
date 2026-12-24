@@ -55,7 +55,10 @@ export function explain(decision: Decision): string {
   for (const e of decision.ranking) {
     const { unit, limit, used } = e.quota;
     const mark = e.id === decision.chosen ? '->' : '  ';
-    const guess = e.estimate.samples === 0 ? ', first estimate' : `, ${e.estimate.samples} builds measured`;
+    const guess =
+      e.estimate.samples === 0
+        ? ', first estimate'
+        : `, ${e.estimate.samples} ${e.estimate.samples === 1 ? 'build' : 'builds'} measured`;
     lines.push(
       `${mark} ${e.id}`,
       `     duration  m = ${round(e.estimate.mean)} min, s = ${round(e.estimate.deviation)} min${guess}`,
