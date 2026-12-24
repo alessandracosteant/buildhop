@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+.env
+.env.*
+*.p8
+*.p12
+*.mobileprovision
+.DS_Store
