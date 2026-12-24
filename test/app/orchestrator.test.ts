@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   activeDuplicate,
   estimateKey,
+  forgetJob,
   type Event,
   type OrchestratorOptions,
   refreshJob,
@@ -245,21 +246,58 @@ describe('accounting', () => {
 });
 
 describe('history', () => {
-  it('finds a running build of the same commit and refreshes it', async () => {
-    const t = setup({ first: { statuses: [built(4)] } });
+  const interrupted = (buildId: string | null, script: FakeScript, age = 5 * MINUTE) => {
+    const t = setup({ first: script });
     t.ledger.data.jobs.push({
       ...job,
       project: 'owner/app',
       framework: 'swift',
-      createdAt: t.clock.now(),
-      state: 'RUNNING',
-      attempts: [{ provider: 'first', buildId: 'x', state: 'RUNNING', requestedAt: t.clock.now(), cost: 18 }],
+      createdAt: t.clock.now() - age,
+      state: 'QUEUED',
+      attempts: [{ provider: 'first', buildId, state: 'QUEUED', requestedAt: t.clock.now() - age, cost: 18 }],
     });
-    expect(activeDuplicate(t.ledger.data, 'owner/app', job)?.id).toBe('job-1');
-    const refreshed = await refreshJob(t.deps, 'job-1');
-    expect(refreshed.state).toBe('SUCCESS');
+    return t;
+  };
+  const duplicate = (t: ReturnType<typeof interrupted>) =>
+    activeDuplicate(t.ledger.data, 'owner/app', job, t.clock.now());
+
+  it('finds a running build of the same commit and refreshes it', async () => {
+    const t = interrupted('x', { statuses: [built(4)] });
+    expect(duplicate(t)?.id).toBe('job-1');
+    expect((await refreshJob(t.deps, 'job-1', t.clock)).state).toBe('SUCCESS');
     expect(t.ledger.data.jobs[0]?.attempts[0]).toMatchObject({ state: 'SUCCESS', minutes: 4, cost: 4 });
-    expect(activeDuplicate(t.ledger.data, 'owner/app', job)).toBeUndefined();
+    expect(duplicate(t)).toBeUndefined();
+  });
+
+  it('recovers a job interrupted while the build was being requested', async () => {
+    const found = interrupted(null, { find: { kind: 'found', build: { id: 'b7' } }, statuses: [built(4)] });
+    expect((await refreshJob(found.deps, 'job-1', found.clock)).attempts[0]).toMatchObject({
+      buildId: 'b7',
+      state: 'SUCCESS',
+    });
+
+    const absent = interrupted(null, { find: { kind: 'absent' } });
+    expect((await refreshJob(absent.deps, 'job-1', absent.clock)).attempts[0]).toMatchObject({
+      state: 'PROVIDER_ERROR',
+      cost: 0,
+    });
+
+    const unknown = interrupted(null, { find: { kind: 'unknown' } });
+    expect((await refreshJob(unknown.deps, 'job-1', unknown.clock)).state).toBe('QUEUED');
+    expect(duplicate(unknown)).toBeDefined();
+  });
+
+  it('does not conclude that a build is absent right after asking for it', async () => {
+    const t = interrupted(null, { find: { kind: 'absent' } }, 1000);
+    expect((await refreshJob(t.deps, 'job-1', t.clock)).state).toBe('QUEUED');
+  });
+
+  it('lets the user close a job after checking the provider, and ignores very old ones', async () => {
+    const t = interrupted(null, { find: { kind: 'unknown' } });
+    await forgetJob(t.ledger, 'job-1', t.clock);
+    expect(t.ledger.data.jobs[0]?.state).toBe('PROVIDER_ERROR');
+    expect(duplicate(t)).toBeUndefined();
+    expect(duplicate(interrupted('x', {}, 25 * 60 * MINUTE))).toBeUndefined();
   });
 });
 

@@ -3,7 +3,7 @@ import type { CostModel, Quota } from '../core/types.js';
 import type { AttemptRecord, LedgerData } from './ports.js';
 
 /** After this long an unfinished record means that nobody followed the build to its end. */
-const ABANDONED_MS = 24 * 60 * 60 * 1000;
+export const ABANDONED_MS = 24 * 60 * 60 * 1000;
 
 function attemptsOf(data: LedgerData, provider: string): AttemptRecord[] {
   return data.jobs.flatMap((job) => job.attempts.filter((a) => a.provider === provider));

@@ -14,7 +14,7 @@ import type {
   LedgerData,
   ProviderAdapter,
 } from './ports.js';
-import { actualCost, reservedCost } from './usage.js';
+import { ABANDONED_MS, actualCost, reservedCost } from './usage.js';
 
 export type Event =
   | { type: 'decision'; decision: Decision }
@@ -101,9 +101,19 @@ export async function collectCandidates(
 }
 
 /** A build of the same commit and target that has not finished yet. */
-export function activeDuplicate(data: LedgerData, project: string, job: Job): JobRecord | undefined {
+export function activeDuplicate(
+  data: LedgerData,
+  project: string,
+  job: Job,
+  now: number,
+): JobRecord | undefined {
   return data.jobs.find(
-    (j) => j.project === project && j.sha === job.sha && j.target === job.target && !isTerminal(j.state),
+    (j) =>
+      j.project === project &&
+      j.sha === job.sha &&
+      j.target === job.target &&
+      !isTerminal(j.state) &&
+      now - j.createdAt < ABANDONED_MS,
   );
 }
 
@@ -377,9 +387,11 @@ export async function runJob(
 
 /** Updates a recorded job with what the provider says now, for example after an interrupted run. */
 export async function refreshJob(
-  deps: Pick<OrchestratorDeps, 'adapters' | 'ledger' | 'clock'>,
+  { adapters, ledger }: Pick<OrchestratorDeps, 'adapters' | 'ledger'>,
   jobId: string,
+  clock: Clock,
 ): Promise<JobRecord> {
+  const deps = { adapters, ledger, clock };
   const find = async (): Promise<JobRecord> => {
     const record = (await deps.ledger.read()).jobs.find((j) => j.id === jobId);
     if (record === undefined) throw new Error(`Unknown job: ${jobId}`);
@@ -387,14 +399,44 @@ export async function refreshJob(
   };
   const record = await find();
   const attempt = record.attempts.at(-1);
-  if (attempt === undefined || attempt.buildId === null || isTerminal(attempt.state)) return record;
+  if (attempt === undefined || isTerminal(attempt.state)) return record;
   const adapter = deps.adapters.find((a) => a.id === attempt.provider);
   if (adapter === undefined) throw new Error(`${attempt.provider} is not configured any more`);
-  const status = await adapter.getStatus(attempt.buildId);
+
+  let { buildId } = attempt;
+  if (buildId === null) {
+    // The run stopped between the request and its answer.
+    const job = { ...record, project: { framework: record.framework, target: record.target } };
+    const found = await adapter.findBuild(job, attempt.requestedAt - CLOCK_SKEW_MS);
+    if (found.kind === 'found') {
+      buildId = found.build.id;
+      await saveAttempt(ledger, jobId, adapter.id, { buildId });
+    } else {
+      const settled = clock.now() - attempt.requestedAt > CLOCK_SKEW_MS;
+      if (found.kind === 'absent' && settled) await forgetJob(ledger, jobId, clock);
+      return find();
+    }
+  }
+
+  const status = await adapter.getStatus(buildId);
   if (isTerminal(status.state)) {
     const settled = { state: status.state, status, ...detailOf(status.detail) };
     await settle(deps, jobId, record.project, adapter, settled, attempt.cost === 0);
-  } else if (status.state === 'RUNNING')
-    await saveAttempt(deps.ledger, jobId, adapter.id, { state: 'RUNNING' });
+  } else if (status.state === 'RUNNING') await saveAttempt(ledger, jobId, adapter.id, { state: 'RUNNING' });
   return find();
+}
+
+/** Closes a job whose build does not exist, or that the user has checked by hand. */
+export async function forgetJob(ledger: Ledger, jobId: string, clock: Clock): Promise<void> {
+  await ledger.update((data) => {
+    const record = data.jobs.find((j) => j.id === jobId);
+    const attempt = record?.attempts.at(-1);
+    if (record === undefined || isTerminal(record.state)) return;
+    record.state = 'PROVIDER_ERROR';
+    if (attempt === undefined || isTerminal(attempt.state)) return;
+    attempt.state = 'PROVIDER_ERROR';
+    attempt.finishedAt = clock.now();
+    // Without a build there was no consumption; otherwise the prudent cost stays.
+    if (attempt.buildId === null) attempt.cost = 0;
+  });
 }
