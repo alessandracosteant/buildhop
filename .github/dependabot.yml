@@ -7,6 +7,10 @@ updates:
     groups:
       development:
         dependency-type: development
+    ignore:
+      # The types follow the oldest supported version of Node.js.
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
     directory: /
     schedule:
