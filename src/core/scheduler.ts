@@ -5,6 +5,8 @@ export interface ScheduleOptions {
   order?: readonly string[];
   /** Providers already tried for this job. */
   exclude?: readonly string[];
+  /** Providers that answered "quota exceeded", whatever the local figures say. */
+  exhausted?: readonly string[];
 }
 
 /** c_i: one build, or (m + 2s) minutes, or (m + 2s) * price per minute. */
@@ -75,7 +77,8 @@ export function schedule(candidates: readonly Candidate[], options: ScheduleOpti
   if (ranking.length === 0)
     for (const e of rejected) {
       // A plan smaller than one build stays inadmissible after its reset.
-      const useful = e.rejection === 'insufficient-quota' && e.quota.limit >= e.cost;
+      const empty = e.rejection === 'insufficient-quota' || options.exhausted?.includes(e.id) === true;
+      const useful = empty && e.quota.limit >= e.cost;
       if (useful && e.quota.resetsAt !== null && (nextReset === null || e.quota.resetsAt < nextReset.at))
         nextReset = { id: e.id, at: e.quota.resetsAt };
     }

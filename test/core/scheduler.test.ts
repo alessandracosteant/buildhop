@@ -101,6 +101,17 @@ describe('schedule', () => {
     expect(d.nextReset).toEqual({ id: 'early', at: 3 * HOUR });
   });
 
+  it('counts the reset of a provider that refused a build for lack of quota', () => {
+    const d = schedule(
+      [
+        candidate('refused', { quota: { resetsAt: 2 * HOUR } }),
+        candidate('failed', { quota: { resetsAt: HOUR } }),
+      ],
+      { exclude: ['refused', 'failed'], exhausted: ['refused'] },
+    );
+    expect(d.nextReset).toEqual({ id: 'refused', at: 2 * HOUR });
+  });
+
   it('rejects corrupt quota data instead of trusting it', () => {
     for (const bad of [
       { used: Number.NaN },
