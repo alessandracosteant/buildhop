@@ -1,0 +1,23 @@
+name: A free plan changed
+description: A limit, a price or a rule in the quota table is out of date
+labels: [quota]
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official page with the new limit
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What changed
+    validations:
+      required: true
