@@ -303,7 +303,7 @@
       "buildTimeoutMinutes": null,
       "frameworks": ["expo", "react-native", "flutter", "swift"],
       "targets": ["simulator", "unsigned", "signed", "testflight"],
-      "usage": "derived",
+      "usage": "ledger",
       "overage": {
         "risk": "possible",
         "advice": "The documentation does not state clearly what happens after the free credits when a card is on file. Do not add a payment method, or set a spending budget first.",
