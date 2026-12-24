@@ -456,6 +456,7 @@ pre {
   line-height: 1.2;
 }
 .amount b {
+  white-space: nowrap;
   font-size: 1.25rem;
   font-variant-numeric: tabular-nums;
 }
@@ -647,6 +648,10 @@ pre {
 }
 
 @media (max-width: 1000px) {
+  .ticks {
+    width: calc(var(--count) * 9px - 3px);
+    background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 9px);
+  }
   /* The court turns upright, as on a real playground. */
   .court {
     --upright: 1;
@@ -744,10 +749,6 @@ pre {
   }
   .bar {
     width: calc((100% - 10.5rem) * var(--part));
-  }
-  .ticks {
-    width: calc(var(--count) * 9px - 3px);
-    background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 9px);
   }
 }
 
