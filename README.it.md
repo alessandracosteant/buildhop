@@ -31,7 +31,7 @@ Checksum verified against the build machine.
 L'output è abbreviato: quello vero mostra anche durate, fonti e date di reset.
 
 > [!IMPORTANT]
-> **Stato del progetto: 0.1, non ancora provato su account reali.** Gli adapter sono scritti a partire dalla documentazione ufficiale e testati con risposte simulate. Finora nessuna build è partita su un provider vero, e i passaggi con Xcode e la firma non sono mai stati eseguiti su un Mac. I dettagli sono in [Cosa è stato provato](#cosa-è-stato-provato). Le segnalazioni sono benvenute.
+> **Stato del progetto: 0.1, una prima versione.** GitHub Actions ha eseguito una [build vera](https://github.com/alessandracosteant/buildhop-sample/actions/runs/51591701138) di una [piccola app SwiftUI](https://github.com/alessandracosteant/buildhop-sample) per il simulatore. Gli altri otto adapter sono scritti a partire dalla documentazione ufficiale e testati solo con risposte simulate. La firma Apple non è ancora stata eseguita su un Mac vero. I dettagli sono in [Cosa è stato provato](#cosa-è-stato-provato). Le segnalazioni sono benvenute.
 
 ## Per iniziare
 
@@ -174,20 +174,21 @@ Per segnalare un problema vedi [SECURITY.md](SECURITY.md).
 
 ## Cosa è stato provato
 
-| Provato              | Come                                                                                                               |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Scheduler e failover | Test unitari e property-based: non sceglie mai un provider non ammissibile e termina sempre                        |
-| I nove adapter       | Test di contratto con risposte simulate, scritte dalla documentazione ufficiale                                    |
-| Riga di comando      | Dall'inizio alla fine, con una vera repository Git e servizi simulati                                              |
-| Script di build      | Logica eseguita su Linux, con Bash 3.2 (la versione di macOS) e 5, con sostituti degli strumenti Apple; ShellCheck |
-| File per la CI       | Controllati con gli schemi ufficiali o pubblicati di GitHub, Codemagic, Bitrise, CircleCI e Azure                  |
-| Keychain di sistema  | Reale, solo su Linux                                                                                               |
+| Provato              | Come                                                                                                                                                                         |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Scheduler e failover | Test unitari e property-based: non sceglie mai un provider non ammissibile e termina sempre                                                                                  |
+| GitHub Actions       | Reale: quota, build, stato e download di una build per simulatore ([esecuzione](https://github.com/alessandracosteant/buildhop-sample/actions/runs/51591701138), 2026-12-24) |
+| Tutti i nove adapter | Test di contratto con risposte simulate, scritte dalla documentazione ufficiale                                                                                              |
+| Riga di comando      | Dall'inizio alla fine, con una vera repository Git e servizi simulati                                                                                                        |
+| Script di build      | Logica eseguita su Linux, con Bash 3.2 (la versione di macOS) e 5, con sostituti degli strumenti Apple; ShellCheck                                                           |
+| File per la CI       | Controllati con gli schemi ufficiali o pubblicati di GitHub, Codemagic, Bitrise, CircleCI e Azure                                                                            |
+| Keychain di sistema  | Reale, solo su Linux                                                                                                                                                         |
 
-| Non ancora provato |                                                                                                                                                                                                                 |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Provider reali     | Nessun adapter ha avviato una build vera                                                                                                                                                                        |
-| Mac reali          | Xcode, CocoaPods, firma e caricamento su TestFlight                                                                                                                                                             |
-| Messaggi di quota  | GitHub, Bitrise, CircleCI, Semaphore e Azure non documentano come si presenta una quota esaurita. buildhop riconosce le formule note. Se ne trova un'altra, segnala `PROVIDER_ERROR` e cambia comunque provider |
+| Non ancora provato      |                                                                                                                                                                                                                 |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Gli altri otto provider | Ancora nessuna build vera                                                                                                                                                                                       |
+| Su un Mac vero          | App Expo, React Native e Flutter, CocoaPods, il target `unsigned`, firma e TestFlight                                                                                                                           |
+| Messaggi di quota       | GitHub, Bitrise, CircleCI, Semaphore e Azure non documentano come si presenta una quota esaurita. buildhop riconosce le formule note. Se ne trova un'altra, segnala `PROVIDER_ERROR` e cambia comunque provider |
 
 ## Confronto con ios-builder
 

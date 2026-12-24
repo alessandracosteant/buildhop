@@ -31,7 +31,7 @@ Checksum verified against the build machine.
 The output is shortened: the real one also shows durations, sources and reset dates.
 
 > [!IMPORTANT]
-> **Project status: 0.1, not yet proven on real accounts.** The adapters were written from the official documentation and are tested against simulated answers. No build has run on a real provider so far, and the Xcode and signing steps have not run on a real Mac. [What was tested](#what-was-tested) has the details. Reports are welcome.
+> **Project status: 0.1, an early version.** GitHub Actions has run a [real build](https://github.com/alessandracosteant/buildhop-sample/actions/runs/51591701138) of a [sample SwiftUI app](https://github.com/alessandracosteant/buildhop-sample) for the simulator. The other eight adapters were written from the official documentation and are tested against simulated answers only. Apple signing has not run on a real Mac yet. [What was tested](#what-was-tested) has the details. Reports are welcome.
 
 ## Quick start
 
@@ -174,20 +174,21 @@ See [SECURITY.md](SECURITY.md) to report a problem.
 
 ## What was tested
 
-| Tested                 | How                                                                                                       |
-| ---------------------- | --------------------------------------------------------------------------------------------------------- |
-| Scheduler and failover | Unit tests and property-based tests: it never picks a provider that is not eligible, and it always ends   |
-| The nine adapters      | Contract tests against simulated answers, written from the official documentation                         |
-| Command line           | End to end with a real Git repository and simulated services                                              |
-| Build script           | Logic run on Linux, on Bash 3.2 (the macOS version) and 5, with stand-ins for the Apple tools; ShellCheck |
-| CI files               | Checked against the official or published schemas for GitHub, Codemagic, Bitrise, CircleCI and Azure      |
-| System keychain        | Real, on Linux only                                                                                       |
+| Tested                 | How                                                                                                                                                             |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Scheduler and failover | Unit tests and property-based tests: it never picks a provider that is not eligible, and it always ends                                                         |
+| GitHub Actions         | Real: quota, build, state and download of a simulator build ([run](https://github.com/alessandracosteant/buildhop-sample/actions/runs/51591701138), 2026-12-24) |
+| All nine adapters      | Contract tests against simulated answers, written from the official documentation                                                                               |
+| Command line           | End to end with a real Git repository and simulated services                                                                                                    |
+| Build script           | Logic run on Linux, on Bash 3.2 (the macOS version) and 5, with stand-ins for the Apple tools; ShellCheck                                                       |
+| CI files               | Checked against the official or published schemas for GitHub, Codemagic, Bitrise, CircleCI and Azure                                                            |
+| System keychain        | Real, on Linux only                                                                                                                                             |
 
-| Not tested yet |                                                                                                                                                                                                         |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Real providers | No adapter has started a real build                                                                                                                                                                     |
-| Real Macs      | Xcode, CocoaPods, signing and TestFlight upload                                                                                                                                                         |
-| Quota messages | GitHub, Bitrise, CircleCI, Semaphore and Azure do not document how an exhausted quota looks. buildhop recognises known wordings. If it sees another one, it reports `PROVIDER_ERROR` and still moves on |
+| Not tested yet            |                                                                                                                                                                                                         |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The other eight providers | No real build yet                                                                                                                                                                                       |
+| On a real Mac             | Expo, React Native and Flutter apps, CocoaPods, the `unsigned` target, signing and TestFlight                                                                                                           |
+| Quota messages            | GitHub, Bitrise, CircleCI, Semaphore and Azure do not document how an exhausted quota looks. buildhop recognises known wordings. If it sees another one, it reports `PROVIDER_ERROR` and still moves on |
 
 ## Compared with ios-builder
 
