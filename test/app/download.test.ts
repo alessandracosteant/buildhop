@@ -67,7 +67,7 @@ describe('downloadArtifacts', () => {
     );
     expect(result).toMatchObject({ files: ['buildhop-build.json', 'buildhop-unsigned.ipa'], verified: true });
     expect(await readFile(join(result.directory, 'buildhop-unsigned.ipa'), 'utf8')).toBe(ipa);
-    expect(await readFile(join(dir, 'out', '.gitignore'), 'utf8')).toBe('*\n');
+    expect(await readFile(join(result.directory, '.gitignore'), 'utf8')).toBe('*\n');
   });
 
   it.each([
@@ -80,6 +80,7 @@ describe('downloadArtifacts', () => {
       { name: 'buildhop-build.json', content: description },
     ];
     await expect(run(wrapped(files))).rejects.toThrow(message);
+    expect(await readdir(join(dir, 'out'))).toEqual([]);
   });
 
   it('says when a file could not be verified', async () => {
@@ -91,6 +92,12 @@ describe('downloadArtifacts', () => {
     const result = await run(provider([{ artifact: { name: '../../..\\evil.ipa' }, data: ipa }]));
     expect(result.files).toEqual(['evil.ipa']);
     await expect(run(provider([{ artifact: { name: '..' }, data: ipa }]))).rejects.toThrow(/valid name/);
+  });
+
+  it('leaves the files of the chosen folder alone', async () => {
+    await writeFile(join(dir, '.gitignore'), 'node_modules\n');
+    await downloadArtifacts(provider([{ artifact: { name: 'App.ipa' }, data: ipa }]), job, 'b1', dir);
+    expect(await readFile(join(dir, '.gitignore'), 'utf8')).toBe('node_modules\n');
   });
 
   it('reports builds without artifacts', async () => {

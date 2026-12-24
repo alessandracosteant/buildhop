@@ -5,9 +5,10 @@ import { basename, join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { z } from 'zod';
 import { extractFlat } from '../infra/archive.js';
-import type { JobRecord, ProviderAdapter } from './ports.js';
+import type { Artifact, JobRecord, ProviderAdapter } from './ports.js';
 
 const INFO_FILE = 'buildhop-build.json';
+const IGNORE_FILE = '.gitignore';
 
 const buildInfo = z.object({
   jobId: z.string(),
@@ -35,29 +36,35 @@ export async function downloadArtifacts(
   if (artifacts.length === 0)
     throw new Error(`${adapter.name} has no artifacts for this build, or they expired`);
 
-  await mkdir(output, { recursive: true });
-  // Keeps the working tree clean: the next build needs it.
-  await writeFile(join(output, '.gitignore'), '*\n');
+  // Only this folder belongs to buildhop: the one around it may be anything the user chose.
   const directory = join(output, job.id);
   await rm(directory, { recursive: true, force: true });
-  await mkdir(directory);
-
-  for (const artifact of artifacts) {
-    const name = safeName(artifact.name);
-    const path = join(directory, name);
-    await adapter.download(artifact, path);
-    if (!artifact.wrapped) continue;
-    const wrapper = `${path}.wrapper`;
-    await rename(path, wrapper);
-    const names = await extractFlat(wrapper, directory, (n) => n.startsWith('buildhop-'));
-    await rm(wrapper);
-    if (names.length === 0) throw new Error(`The archive from ${adapter.name} holds no buildhop files`);
+  await mkdir(directory, { recursive: true });
+  try {
+    // Keeps the working tree clean: the next build needs it.
+    await writeFile(join(directory, IGNORE_FILE), '*\n');
+    for (const artifact of artifacts) await fetchArtifact(adapter, artifact, directory);
+    const verified = await verify(directory, job);
+    const unsigned = join(directory, 'buildhop-unsigned.zip');
+    await rename(unsigned, join(directory, 'buildhop-unsigned.ipa')).catch(() => undefined);
+    const files = (await readdir(directory)).filter((name) => name !== IGNORE_FILE).sort();
+    return { directory, files, verified };
+  } catch (error) {
+    // A file that failed its checks must not stay where someone could install it.
+    await rm(directory, { recursive: true, force: true });
+    throw error;
   }
+}
 
-  const verified = await verify(directory, job);
-  const unsigned = join(directory, 'buildhop-unsigned.zip');
-  await rename(unsigned, join(directory, 'buildhop-unsigned.ipa')).catch(() => undefined);
-  return { directory, files: (await readdir(directory)).sort(), verified };
+async function fetchArtifact(adapter: ProviderAdapter, artifact: Artifact, directory: string): Promise<void> {
+  const path = join(directory, safeName(artifact.name));
+  await adapter.download(artifact, path);
+  if (!artifact.wrapped) return;
+  const wrapper = `${path}.wrapper`;
+  await rename(path, wrapper);
+  const names = await extractFlat(wrapper, directory, (name) => name.startsWith('buildhop-'));
+  await rm(wrapper);
+  if (names.length === 0) throw new Error(`The archive from ${adapter.name} holds no buildhop files`);
 }
 
 function safeName(name: string): string {

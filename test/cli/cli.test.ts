@@ -192,6 +192,7 @@ describe('buildhop build', () => {
 
     const [folder] = (await readdir(join(repo, 'buildhop-output'))).filter((n) => n.startsWith('bh-'));
     expect(await readdir(join(repo, 'buildhop-output', folder ?? ''))).toEqual([
+      '.gitignore',
       'buildhop-build.json',
       'buildhop-simulator.zip',
     ]);
@@ -306,7 +307,7 @@ describe('other commands', () => {
     expect(await list.cli('status')).toBe(0);
     expect(list.text()).toMatch(/SUCCESS\s+simulator\s+\w{7}\s+github > codemagic/);
     expect(await world(handler).cli('download', '-o', join(dir, 'elsewhere'))).toBe(0);
-    expect(await readdir(join(dir, 'elsewhere'))).toHaveLength(2);
+    expect(await readdir(join(dir, 'elsewhere'))).toEqual([expect.stringMatching(/^bh-/)]);
     const cancel = world(handler);
     expect(await cancel.cli('cancel')).toBe(1);
     expect(cancel.text()).toContain('already over');
