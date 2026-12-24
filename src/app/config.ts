@@ -22,7 +22,6 @@ const providersSchema = z.strictObject({
     .strictObject({
       enabled,
       account: identifier,
-      directory: relativePath.default('.'),
       profiles: z
         .strictObject({ simulator: identifier, signed: identifier, testflight: identifier })
         .default({
@@ -90,6 +89,8 @@ const configSchema = z.strictObject({
   $schema: z.string().exactOptional(),
   version: z.literal(1),
   target: z.enum(['simulator', 'unsigned', 'signed', 'testflight']).default('simulator'),
+  /** Folder of the app inside the repository, for monorepos. */
+  directory: relativePath.default('.'),
   /** Provider ids, best first. Empty means: choose by remaining quota. */
   order: z.array(z.string()).default([]),
   /** Minutes, used until a provider has built the project once. */

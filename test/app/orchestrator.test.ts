@@ -17,7 +17,7 @@ const MINUTE = 60_000;
 
 const job: Job = {
   id: 'job-1',
-  project: { framework: 'swift', target: 'unsigned', hasNativeProject: true },
+  project: { framework: 'swift', target: 'unsigned' },
   ref: 'main',
   sha: SHA,
   target: 'unsigned',

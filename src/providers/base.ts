@@ -28,7 +28,7 @@ export interface AdapterContext {
   /** Consumption recorded on this machine since a date, in the provider's unit. */
   usedSince: (since: number) => Promise<number>;
   run: Runner;
-  /** Repository root. */
+  /** Folder of the app. */
   root: string;
   remote: Remote | null;
 }

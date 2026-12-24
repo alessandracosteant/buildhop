@@ -14,7 +14,7 @@ export const TOKEN = 'very-secret-token-value';
 
 export const job: Job = {
   id: 'bh-0123456789',
-  project: { framework: 'expo', target: 'simulator', hasNativeProject: false },
+  project: { framework: 'expo', target: 'simulator' },
   ref: 'feature/x',
   sha: SHA,
   target: 'simulator',

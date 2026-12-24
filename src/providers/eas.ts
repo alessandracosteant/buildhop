@@ -1,4 +1,3 @@
-import { join } from 'node:path';
 import { z } from 'zod';
 import type { ProviderConfig } from '../app/config.js';
 import { ConfigError } from '../app/errors.js';
@@ -158,7 +157,7 @@ export class EasAdapter extends BaseAdapter {
 
   async #eas(args: string[], timeoutMs = 120_000): Promise<RunResult> {
     const options = {
-      cwd: join(this.context.root, this.config.directory),
+      cwd: this.context.root,
       env: { EXPO_TOKEN: this.secret('token'), CI: '1' },
       timeoutMs,
     };

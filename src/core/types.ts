@@ -5,8 +5,6 @@ export type Target = 'simulator' | 'unsigned' | 'signed' | 'testflight';
 export interface ProjectInfo {
   framework: Framework;
   target: Target;
-  /** True when the repository holds an Xcode project, false when it is generated on the runner. */
-  hasNativeProject: boolean;
 }
 
 export interface Support {
