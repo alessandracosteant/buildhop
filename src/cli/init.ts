@@ -65,7 +65,7 @@ export async function init(deps: Deps, options: InitOptions): Promise<void> {
 
   const directory = options.directory ?? current?.directory ?? '.';
   const project = await detectProject(repo.root, directory);
-  deps.out(`Found a ${project.framework} app in "${directory}".`);
+  deps.out(`Detected framework: ${project.framework} (folder "${directory}")`);
   for (const warning of project.warnings) deps.out(`Warning: ${warning}`);
 
   const chosen = chooseProviders(options, current, repo);
