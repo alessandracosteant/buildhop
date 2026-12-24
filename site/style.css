@@ -1,0 +1,764 @@
+@font-face {
+  font-family: 'National Park';
+  src: url('fonts/national-park.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Red Hat Mono';
+  src: url('fonts/red-hat-mono.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+:root {
+  --court: #00694e;
+  --court-shade: #005c44;
+  --court-ink: #00382a;
+  --line: #f4f6ef;
+  --paint: #ffc72c;
+  --track: #b03a26;
+  --track-shade: #9d3220;
+  --tarmac: #22272a;
+  --ground: #e4e9df;
+  --stroke: 5px;
+  --edge: clamp(20px, 5vw, 80px);
+  --wide: 1360px;
+  --labels: 2.95rem;
+  --mono: 'Red Hat Mono', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background: var(--court);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font:
+    400 1.125rem/1.55 'National Park',
+    'Trebuchet MS',
+    sans-serif;
+  color: var(--court-ink);
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-color: var(--paint);
+}
+
+:focus-visible {
+  outline: 3px solid var(--paint);
+  outline-offset: 4px;
+}
+
+h1,
+h2 {
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.9rem, min(7.4vw, 11.4vh), 6.6rem);
+}
+h2 {
+  font-size: clamp(2.3rem, 5vw, 4.4rem);
+}
+
+code,
+pre {
+  font-family: var(--mono);
+  font-size: 0.94em;
+}
+
+.wrap {
+  max-width: calc(var(--wide) + 2 * var(--edge));
+  margin-inline: auto;
+  padding-inline: var(--edge);
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 12px;
+  top: 12px;
+  z-index: 10;
+  padding: 8px 14px;
+  background: var(--line);
+}
+
+/* --- the court --- */
+
+.hero {
+  position: relative;
+  color: var(--line);
+  background: var(--court);
+  overflow: clip;
+}
+
+/* Lines of another game, faded under the new paint. */
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  border: 14px solid var(--court-shade);
+  border-radius: 50%;
+}
+.hero::before {
+  width: 58vw;
+  height: 58vw;
+  right: -17vw;
+  top: -31vw;
+}
+.hero::after {
+  width: 22vw;
+  height: 22vw;
+  right: 1vw;
+  top: -13vw;
+}
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding-block: 1.4rem;
+  font-weight: 600;
+}
+.top a {
+  text-decoration: none;
+}
+.top a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--paint);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-right: auto;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.brand svg {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+
+.pitch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 25rem);
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  padding-block: clamp(1rem, 3vh, 3.5rem) clamp(1.5rem, 3.6vh, 3rem);
+}
+.pitch p {
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.5rem;
+  margin-top: 1.1rem;
+  font-weight: 700;
+}
+.button {
+  padding: 0.62em 1.15em 0.58em;
+  color: var(--court-ink);
+  background: var(--paint);
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.button:hover {
+  background: var(--line);
+}
+
+.court {
+  --unit: calc((min(100vw, var(--wide) + 2 * var(--edge)) - 2 * var(--edge) - var(--stroke)) / 8.35);
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--unit) * 0.6) repeat(7, var(--unit)) calc(var(--unit) * 0.75);
+  grid-template-rows: repeat(4, calc(var(--unit) / 2));
+  width: fit-content;
+  padding: 0;
+  list-style: none;
+}
+
+.square {
+  grid-column: var(--col);
+  grid-row: 2 / span 2;
+  position: relative;
+  margin: 0 calc(var(--stroke) * -1) calc(var(--stroke) * -1) 0;
+}
+.square.up {
+  grid-row: 1 / span 2;
+}
+.square.down {
+  grid-row: 3 / span 2;
+}
+.square button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: clip;
+  font: inherit;
+  color: var(--line);
+  text-align: left;
+  background: var(--court);
+  border: var(--stroke) solid var(--line);
+  cursor: pointer;
+}
+.square button:focus-visible {
+  z-index: 2;
+}
+
+/* The same words twice: white on the court, dark on the paint. */
+.face {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--unit) - var(--stroke) * 1);
+}
+.name,
+.left,
+.number {
+  position: absolute;
+  left: clamp(0.4rem, 0.72vw, 0.65rem);
+  line-height: 1.15;
+}
+.name {
+  top: 0.55rem;
+  font-size: clamp(0.8rem, 1.08vw, 1rem);
+  font-weight: 700;
+}
+.left {
+  top: calc(0.55rem + 1.3em);
+  font-size: clamp(0.72rem, 0.95vw, 0.9rem);
+  font-weight: 500;
+}
+.number {
+  bottom: 0.02em;
+  left: 0.12em;
+  font-size: calc(var(--unit) * 0.56);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.level {
+  position: absolute;
+  inset: auto 0 0;
+  /* The paint stops below the labels, so its edge never crosses small text. */
+  height: calc((100% - var(--labels)) * var(--share));
+  overflow: clip;
+  color: var(--court-ink);
+  background: var(--paint);
+  transition: height 0.55s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.square button:hover .level {
+  background: #ffd45c;
+}
+[aria-pressed='true'] .level {
+  height: 0;
+}
+
+.stone {
+  position: absolute;
+  right: 9%;
+  bottom: 9%;
+  width: 40%;
+  fill: #aeb6b4;
+  opacity: 0;
+  transform: translate(30%, -130%) rotate(-50deg) scale(1.5);
+}
+.stone .shade {
+  fill: #868f8d;
+}
+[aria-pressed='true'] .stone {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 0.34s cubic-bezier(0.5, 0, 0.9, 0.6),
+    opacity 0.1s;
+}
+
+.start {
+  grid-column: 1;
+  grid-row: 2 / span 2;
+  align-self: center;
+  justify-self: start;
+  /* Outline of the spot where a build waits. */
+  width: calc(var(--unit) * 0.42);
+  height: calc(var(--unit) * 0.42);
+  border: var(--stroke) solid var(--court-shade);
+  border-radius: 24%;
+}
+.home {
+  grid-column: 9;
+  grid-row: 1 / span 4;
+  display: grid;
+  place-items: end center;
+  margin-bottom: calc(var(--stroke) * -1);
+  padding: 0 0.6rem 24% 0;
+  font-weight: 800;
+  font-size: clamp(0.95rem, 1.5vw, 1.3rem);
+  border: var(--stroke) solid var(--line);
+  border-radius: 0 999px 999px 0;
+}
+
+.hopper,
+.shadow {
+  visibility: hidden;
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--unit) * -0.21);
+  left: calc(var(--unit) * -0.21);
+  width: calc(var(--unit) * 0.42);
+  height: calc(var(--unit) * 0.42);
+  pointer-events: none;
+}
+.shadow {
+  z-index: 2;
+  background: rgb(0 40 30 / 45%);
+  border-radius: 26%;
+}
+
+.ready .hopper,
+.ready .shadow {
+  visibility: visible;
+}
+.hopper svg {
+  display: block;
+}
+
+.play {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 2rem;
+  align-items: start;
+  padding-block: 1.5rem 2.75rem;
+}
+.log {
+  height: 6.2em;
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: 1rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.log .bad {
+  color: #ffdb70;
+  font-weight: 600;
+}
+.hint {
+  max-width: 22rem;
+  text-align: right;
+}
+.hint button {
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.hint button:hover {
+  text-decoration-color: var(--paint);
+}
+
+/* --- the running track --- */
+
+.track {
+  color: var(--line);
+  background: var(--track);
+  border-block: var(--stroke) solid var(--line);
+}
+.track .intro,
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  padding-block: clamp(3.5rem, 9vh, 6.5rem) clamp(2rem, 5vh, 3.5rem);
+}
+.lanes {
+  /* The lanes cross the whole page, while their text stays in the column. */
+  --side: max(var(--edge), (100vw - var(--wide)) / 2);
+  width: 100%;
+  border-collapse: collapse;
+}
+.lanes tr {
+  border-top: 3px solid var(--line);
+}
+.lanes th,
+.lanes td {
+  padding: 0;
+  height: 3.6rem;
+  vertical-align: middle;
+}
+.lanes th {
+  padding-left: var(--side);
+}
+.lanes .source {
+  padding-right: var(--side);
+}
+.lanes th {
+  width: calc(var(--side) + 13.5rem);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+.lane {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.bar {
+  flex: none;
+  width: calc((100% - 15rem) * var(--part));
+  height: 20px;
+  background: var(--line);
+  border-radius: 0 4px 4px 0;
+}
+.ticks {
+  flex: none;
+  width: calc(var(--count) * 16px - 4px);
+  height: 20px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 12px, transparent 12px 16px);
+}
+.amount {
+  line-height: 1.2;
+}
+.amount b {
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.amount small {
+  display: block;
+  font-size: 0.95rem;
+}
+.lanes .source {
+  width: calc(var(--side) + 6.5rem);
+  text-align: right;
+}
+.lanes {
+  border-bottom: 3px solid var(--line);
+}
+.foot {
+  padding-block: 1.75rem clamp(3rem, 8vh, 5.5rem);
+}
+.foot p {
+  max-width: 66ch;
+}
+
+/* --- the rest of the ground --- */
+
+.rules,
+.facts {
+  background: var(--ground);
+}
+.rules .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3.5rem, 10vh, 7rem);
+}
+.rules h2,
+.facts h2 {
+  color: var(--court);
+}
+.sum {
+  margin-top: 1.75rem;
+}
+.sum pre {
+  overflow-x: auto;
+  font-size: clamp(0.76rem, 0.98vw, 0.92rem);
+  font-weight: 500;
+  line-height: 1.75;
+}
+.sum p {
+  margin-top: 0.9rem;
+  max-width: 40ch;
+}
+.rules ul {
+  padding: 0;
+  list-style: none;
+}
+.rules li {
+  padding-block: 1.35rem;
+  border-top: var(--stroke) solid var(--court);
+}
+.rules li:last-child {
+  border-bottom: var(--stroke) solid var(--court);
+}
+.rules strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.rules p {
+  max-width: 60ch;
+}
+
+.begin {
+  color: var(--line);
+  background: var(--tarmac);
+  border-block: var(--stroke) solid var(--line);
+}
+.begin .wrap {
+  padding-block: clamp(3.5rem, 10vh, 7rem);
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+}
+.step {
+  display: flex;
+  gap: 1rem;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+  font-size: 1.2rem;
+}
+.step button {
+  flex: none;
+  min-width: 5.2rem;
+  padding: 0.35em 0.9em 0.3em;
+  font:
+    700 1rem/1.3 'National Park',
+    sans-serif;
+  color: var(--tarmac);
+  background: var(--line);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.step button:hover {
+  background: var(--paint);
+}
+.steps pre {
+  padding: 1.35rem 1.4rem;
+  overflow-x: auto;
+  line-height: 1.8;
+  background: #171b1d;
+  border-radius: 6px;
+}
+.begin .note {
+  max-width: 62ch;
+  margin-top: 2rem;
+}
+
+.facts .columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  padding-bottom: clamp(3.5rem, 10vh, 7rem);
+}
+.facts h2 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+}
+.facts p + p {
+  margin-top: 1rem;
+}
+.targets {
+  width: 100%;
+  border-collapse: collapse;
+}
+.targets tr {
+  border-top: 3px solid var(--court);
+}
+.targets tr:last-child {
+  border-bottom: 3px solid var(--court);
+}
+.targets th,
+.targets td {
+  padding: 0.85rem 1rem 0.8rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+.targets th {
+  font: 600 1.05rem/1.6 var(--mono);
+}
+
+.bottom {
+  color: var(--line);
+  background: var(--court);
+  border-top: var(--stroke) solid var(--line);
+}
+.bottom .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  padding-block: 2.5rem;
+}
+.bottom p {
+  flex: 1 1 24rem;
+}
+
+/* --- smaller grounds --- */
+
+@media (max-width: 900px) {
+  .pitch,
+  .track .intro,
+  .rules .wrap,
+  .steps,
+  .facts .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .play {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hint {
+    order: -1;
+    max-width: none;
+    text-align: left;
+  }
+}
+
+@media (max-width: 1000px) {
+  /* The court turns upright, as on a real playground. */
+  .court {
+    --upright: 1;
+    --labels: 2.75rem;
+    --unit: min(27vw, 118px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: calc(var(--unit) * 0.62) repeat(7, var(--unit)) calc(var(--unit) * 0.8);
+    width: min(100%, 30rem);
+    margin-inline: auto;
+  }
+  .square,
+  .square.up,
+  .square.down {
+    grid-row: var(--row);
+    grid-column: 2 / span 2;
+    margin: 0 0 calc(var(--stroke) * -1);
+  }
+  .square.up {
+    grid-column: 1 / span 2;
+    margin-right: calc(var(--stroke) / -2);
+  }
+  .square.down {
+    grid-column: 3 / span 2;
+    margin-left: calc(var(--stroke) / -2);
+  }
+  .name {
+    font-size: 0.95rem;
+  }
+  .left {
+    font-size: 0.85rem;
+  }
+  .name,
+  .left {
+    left: 0.65rem;
+  }
+  .stone {
+    width: 27%;
+  }
+  .start {
+    grid-row: 1;
+    grid-column: 2 / span 2;
+    place-self: center;
+  }
+  .home {
+    grid-row: 9;
+    grid-column: 1 / span 4;
+    place-items: center;
+    margin: 0;
+    padding: 0 0 0.4rem 38%;
+    border-radius: 0 0 999px 999px;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --stroke: 4px;
+  }
+  body {
+    font-size: 1.0625rem;
+  }
+  .top {
+    gap: 1.1rem;
+  }
+  .hero::before {
+    width: 130vw;
+    height: 130vw;
+    right: -60vw;
+    top: -50vw;
+  }
+  .hero::after {
+    display: none;
+  }
+
+  .lanes tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    padding: 0.9rem var(--side);
+  }
+  .lanes th,
+  .lanes td {
+    display: block;
+    width: auto;
+    height: auto;
+    padding-inline: 0;
+  }
+  .lanes .source {
+    width: auto;
+    grid-area: 1 / 2;
+    padding-right: 0;
+  }
+  .lanes td:not(.source) {
+    grid-column: 1 / -1;
+    padding-top: 0.5rem;
+  }
+  .bar {
+    width: calc((100% - 10.5rem) * var(--part));
+  }
+  .ticks {
+    width: calc(var(--count) * 9px - 3px);
+    background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 9px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .level,
+  .stone,
+  [aria-pressed='true'] .stone,
+  .button {
+    transition: none;
+  }
+}
