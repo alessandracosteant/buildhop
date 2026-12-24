@@ -28,6 +28,8 @@ Built on codemagic.
 Checksum verified against the build machine.
 ```
 
+The output is shortened: the real one also shows durations, sources and reset dates.
+
 > [!IMPORTANT]
 > **Project status: 0.1, not yet proven on real accounts.** The adapters were written from the official documentation and are tested against simulated answers. No build has run on a real provider so far, and the Xcode and signing steps have not run on a real Mac. [What was tested](#what-was-tested) has the details. Reports are welcome.
 
