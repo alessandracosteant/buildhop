@@ -42,6 +42,12 @@ const deps: Deps = {
   keychain: systemKeychain(),
 };
 
+// "buildhop status | head" closes the pipe early: that is not an error.
+process.stdout.on('error', (error: NodeJS.ErrnoException) => {
+  if (error.code !== 'EPIPE') throw error;
+  process.exit(0);
+});
+
 process.once('SIGINT', () => {
   process.stderr.write(
     '\nStopped watching. A build that already started keeps running on the provider: ' +

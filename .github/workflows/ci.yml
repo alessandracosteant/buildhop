@@ -50,3 +50,6 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run demo
+      - name: Closing the output early is not an error
+        shell: bash
+        run: node dist/cli/main.js demo | head -n 1
